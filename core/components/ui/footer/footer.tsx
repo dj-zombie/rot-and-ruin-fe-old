@@ -4,6 +4,7 @@ import { Fragment, ReactNode } from 'react';
 import { Image } from '~/components/image';
 import { Link as CustomLink } from '~/components/link';
 import { cn } from '~/lib/utils';
+import Logo from './logo.png';
 
 import { Locale } from './locale';
 
@@ -55,7 +56,8 @@ const Footer = ({
   const t = useTranslations('Components.Footer');
 
   return (
-    <footer className={cn('2xl:container 2xl:mx-auto', className)} {...props}>
+    // <footer className={cn('2xl:container 2xl:mx-auto', className)} {...props}>
+    <footer className={cn('', className)} {...props}>
       <section className="flex flex-col gap-8 border-t border-gray-200 px-4 py-10 sm:px-10 md:flex-row lg:gap-4 lg:px-12 2xl:px-0 bg-black/60">
         <nav className="grid flex-auto auto-cols-fr gap-8 sm:grid-flow-col">
           {sections.map((section) => (
@@ -72,8 +74,16 @@ const Footer = ({
             </div>
           ))}
         </nav>
-        <div className="flex flex-col gap-4 md:order-first md:grow">
-          {Boolean(logo) && (
+        <div className="flex flex-col gap-4 md:order-first md:grow pl-0 md:pl-8">
+          <Image
+            alt="Rot and Ruin Logo"
+            className="object-contain"
+            height={200}
+            priority
+            src={Logo}
+            width={200}
+          />
+          {/* {Boolean(logo) && (
             <h3 className="gothic-title font-normal">
               {typeof logo === 'object' ? (
                 <Image
@@ -88,8 +98,8 @@ const Footer = ({
                 <span className="truncate text-2xl font-black">{logo}</span>
               )}
             </h3>
-          )}
-          {Boolean(contactInformation) && (
+          )} */}
+          {/* {Boolean(contactInformation) && (
             <>
               <address className="not-italic">
                 {contactInformation?.address?.split('\n').map((line) => (
@@ -108,7 +118,7 @@ const Footer = ({
                 </a>
               )}
             </>
-          )}
+          )} */}
           {Boolean(socialMediaLinks) && (
             <nav aria-label={t('socialMediaLinks')} className="block">
               <ul className="flex gap-6">
@@ -124,7 +134,7 @@ const Footer = ({
           )}
         </div>
       </section>
-      <section className="flex flex-col gap-10 border-t border-gray-200 px-4 py-8 sm:gap-8 sm:px-10 sm:py-6 lg:hidden lg:px-12 2xl:px-0">
+      <section className="flex flex-col gap-10 border-t border-gray-200 px-4 py-8 sm:gap-8 sm:px-10 sm:py-6 lg:hidden lg:px-12">
         <Locale />
 
         <div className="flex w-full flex-col justify-between gap-10 sm:flex-row sm:gap-8">
@@ -133,7 +143,7 @@ const Footer = ({
         </div>
       </section>
 
-      <section className="hidden justify-between gap-8 border-t border-gray-200 px-4 py-6 sm:px-10 lg:flex lg:px-12 2xl:px-0">
+      <section className="hidden justify-between gap-8 border-t border-gray-200 px-4 py-6 sm:px-10 lg:flex lg:px-12">
         <p className="text-gray-500 sm:order-first">{copyright}</p>
         <div className="flex gap-8">
           <Locale />

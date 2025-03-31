@@ -81,16 +81,16 @@ const ProductCard = ({
     </div>
     <div className={cn('flex flex-1 flex-col gap-1', Boolean(addToCart) && 'justify-end')}>
       {subtitle ? <p className="text-base text-gray-500">{subtitle}</p> : null}
-      <h3 className="text-xl gothic-title lg:text-2xl">
+      <h3 className="text-xl gothic-title lg:text-3xl text-center">
         <Link
-          className="focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-primary/20 focus-visible:ring-0"
+          className="focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-primary/20 focus-visible:ring-0 hover:no-underline"
           href={href}
         >
           <span aria-hidden="true" className="absolute inset-0 bottom-20" />
           {name}
         </Link>
       </h3>
-      <div className="flex flex-wrap items-end justify-between pt-1">
+      <div className="text-center pt-1">
         {Boolean(price) &&
           (typeof price === 'object' ? (
             <p className="flex flex-col gap-1">

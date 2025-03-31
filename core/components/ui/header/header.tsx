@@ -54,9 +54,9 @@ const Header = ({
 }: Props) => (
   <div className={cn('relative', className)}>
     {/* <header className="flex h-[92px] items-center justify-between gap-1 overflow-y-visible bg-black/95 px-4 2xl:container sm:px-10 lg:gap-8 lg:px-12 2xl:mx-auto 2xl:px-0"> */}
-    <header className="flex w-full h-[60px] fixed top-0 left-0 z-10 items-center justify-between
-      gap-1 overflow-y-visible bg-black/85 px-4 2xl:container sm:px-10 lg:gap-8 lg:px-12 2xl:mx-auto 2xl:px-0">
-      <CustomLink className="overflow-hidden text-ellipsis py-3" href="/">
+    <header className="flex w-full h-[60px] fixed top-0 left-0 z-50 items-center justify-between
+      gap-1 overflow-y-visible bg-black/85 px-4 sm:px-10 lg:gap-8 lg:px-12 2xl:mx-auto 2xl:px-8">
+      <CustomLink className="overflow-hidden text-ellipsis py-3 hover:no-underline" href="/">
         {typeof logo === 'object' ? (
           <Image
             alt={logo.altText}
@@ -85,8 +85,8 @@ const Header = ({
           {links.map((link) =>
             link.groups && link.groups.length > 0 ? (
               <NavigationMenuPrimitive.Item key={link.href}>
-                <NavigationMenuPrimitive.Trigger className="group/button flex items-center font-semibold hover:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20">
-                  <CustomLink className="p-3 font-semibold" href={link.href}>
+                <NavigationMenuPrimitive.Trigger className="group/button flex items-center font-normal hover:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 hover:no-underline">
+                  <CustomLink className="p-3 font-normal" href={link.href}>
                     {link.label}
                   </CustomLink>
                   <ChevronDown
@@ -99,14 +99,13 @@ const Header = ({
                     <ul className="flex flex-col" key={group.href}>
                       <li>
                         <NavigationMenuPrimitive.Link asChild>
-                          <CustomLink className="block p-3 font-semibold" href={group.href}>
+                          <CustomLink className="block p-3 font-normal" href={group.href}>
                             {group.label}
                           </CustomLink>
                         </NavigationMenuPrimitive.Link>
                       </li>
                       {group.links &&
-                        group.links.length > 0 &&
-                        group.links.map((nestedLink) => (
+                        group.links.length > 0 && group.links.map((nestedLink) => (
                           <li key={nestedLink.href}>
                             <NavigationMenuPrimitive.Link asChild>
                               <CustomLink className="block p-3" href={nestedLink.href}>
@@ -122,7 +121,7 @@ const Header = ({
             ) : (
               <NavigationMenuPrimitive.Item key={link.href}>
                 <NavigationMenuPrimitive.Link asChild>
-                  <CustomLink className="p-3 font-semibold" href={link.href}>
+                  <CustomLink className="p-3 font-normal" href={link.href}>
                     {link.label}
                   </CustomLink>
                 </NavigationMenuPrimitive.Link>
@@ -131,7 +130,7 @@ const Header = ({
           )}
         </NavigationMenuPrimitive.List>
 
-        <NavigationMenuPrimitive.Viewport className="absolute start-0 top-full z-50 w-full bg-[#8a0303]/25 backdrop-blur-md pb-12 pt-6 shadow-xl duration-200 animate-in slide-in-from-top-5" />
+        <NavigationMenuPrimitive.Viewport className="absolute start-0 top-full z-50 w-full bg-slate-900/80 backdrop-blur-md pb-12 pt-6 shadow-xl duration-200 animate-in slide-in-from-top-5" />
       </NavigationMenuPrimitive.Root>
 
       <div className="flex items-center gap-2 lg:gap-4">
