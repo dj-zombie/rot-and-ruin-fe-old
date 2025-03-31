@@ -31,7 +31,7 @@ const Calendar = ({ ...props }: ComponentPropsWithoutRef<typeof DayPicker>) => {
         day: 'h-8 w-8 p-0 text-base hover:bg-secondary/10 focus-visible:outline-none aria-selected:bg-primary aria-selected:text-white aria-selected:hover:bg-primary aria-selected:hover:text-white',
 
         day_today: 'bg-secondary/10',
-        day_disabled: 'text-gray-400 aria-selected:bg-gray-100 aria-selected:text-white',
+        day_disabled: 'text-gray-400 aria-selected:bg-black/100 aria-selected:text-white',
       }}
       components={{
         IconLeft: () => <ChevronLeftIcon className="h-6 w-6" />,
@@ -91,7 +91,7 @@ const DatePicker = forwardRef<ComponentRef<'input'>, Props>(
         <PopoverPrimitive.Portal>
           <PopoverPrimitive.Content
             align="start"
-            className="z-50 bg-white p-4 text-base shadow-md outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
+            className="z-50 bg-black/90 p-4 text-base shadow-md outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
             sideOffset={4}
           >
             <Calendar

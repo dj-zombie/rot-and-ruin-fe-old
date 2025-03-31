@@ -12,7 +12,7 @@ export const LocaleLink = ({ locale, selected }: { locale: string; selected: boo
   return (
     <Link
       className={cn(
-        'border border-gray-200 px-3 py-2 text-xs hover:bg-gray-100 hover:text-black',
+        'border border-gray-200 px-3 py-2 text-xs hover:bg-black/100 hover:text-black',
         selected && 'border-black',
       )}
       href="/"

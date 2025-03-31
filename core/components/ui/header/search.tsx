@@ -102,17 +102,17 @@ const Search = ({ initialTerm = '', logo, onSearch }: Props) => {
       <SheetPrimitive.Trigger asChild>
         <Button
           aria-label={t('openSearchPopup')}
-          className="border-0 bg-transparent p-3 text-black hover:bg-transparent hover:text-primary focus-visible:text-primary"
+          className="border-0 bg-transparent p-3 text-white hover:bg-transparent hover:text-primary focus-visible:text-primary"
         >
           <SearchIcon />
         </Button>
       </SheetPrimitive.Trigger>
-      <SheetPrimitive.Overlay className="fixed inset-0 bg-transparent backdrop-blur-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0">
+      <SheetPrimitive.Overlay className="fixed inset-0 bg-transparent backdrop-blur-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 z-[70]">
         <SheetPrimitive.Portal>
           <SheetPrimitive.Content
             aria-describedby={undefined}
             className={cn(
-              'fixed inset-x-0 top-0 items-center overflow-auto border-b bg-white px-4 shadow-lg transition ease-in-out data-[state=closed]:duration-0 data-[state=open]:duration-0 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top md:px-10 lg:px-12',
+              'fixed inset-x-0 z-[70] top-[50px] items-center overflow-auto border-b bg-black/90 px-4 shadow-lg transition ease-in-out data-[state=closed]:duration-0 data-[state=open]:duration-0 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top md:px-10 lg:px-12',
               searchResults && searchResults.products.length > 0 && 'h-full lg:h-3/4',
             )}
           >
@@ -122,7 +122,7 @@ const Search = ({ initialTerm = '', logo, onSearch }: Props) => {
 
             <div className="grid h-[92px] w-full grid-cols-5 items-center">
               <div className="me-2 hidden lg:block lg:justify-self-start">
-                <CustomLink className="overflow-hidden text-ellipsis py-3" href="/">
+                {/* <CustomLink className="overflow-hidden text-ellipsis py-2" href="/">
                   {typeof logo === 'object' ? (
                     <Image
                       alt={logo.altText}
@@ -135,7 +135,7 @@ const Search = ({ initialTerm = '', logo, onSearch }: Props) => {
                   ) : (
                     <span className="truncate text-2xl font-black">{logo}</span>
                   )}
-                </CustomLink>
+                </CustomLink> */}
               </div>
               <Form.Root
                 action="/search"
@@ -163,7 +163,7 @@ const Search = ({ initialTerm = '', logo, onSearch }: Props) => {
               <SheetPrimitive.Close asChild>
                 <Button
                   aria-label={t('closeSearchPopup')}
-                  className="w-auto justify-self-end border-0 bg-transparent p-2.5 text-black hover:bg-transparent hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 peer-hover:text-primary peer-focus-visible:text-primary"
+                  className="w-auto justify-self-end border-0 bg-transparent p-2.5 text-white hover:bg-transparent hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 peer-hover:text-primary peer-focus-visible:text-primary"
                 >
                   <small className="me-2 hidden text-base md:inline-flex">Close</small>
                   <X />

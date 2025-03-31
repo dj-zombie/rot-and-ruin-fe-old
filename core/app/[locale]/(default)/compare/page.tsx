@@ -121,7 +121,7 @@ export default async function Compare(props: Props) {
     return (
       <div className="flex w-full justify-center py-16 align-middle">
         <div className="flex max-w-2xl flex-col gap-8 pb-8">
-          <h1 className="text-4xl font-black lg:text-5xl">{t('nothingToCompare')}</h1>
+          <h1 className="text-4xl gothic-title lg:text-5xl">{t('nothingToCompare')}</h1>
           <p className="text-lg">{t('helpingText')}</p>
           <SearchForm />
         </div>
@@ -131,7 +131,7 @@ export default async function Compare(props: Props) {
 
   return (
     <>
-      <h1 className="pb-8 text-4xl font-black lg:text-5xl">
+      <h1 className="pb-8 text-4xl gothic-title lg:text-5xl">
         {t('heading', { quantity: products.length })}
       </h1>
 

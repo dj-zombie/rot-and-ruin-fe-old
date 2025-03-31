@@ -87,12 +87,12 @@ export default async function Brand(props: Props) {
       </div>
 
       <div className="grid grid-cols-4 gap-8">
-        <FacetedSearch
+        {/* <FacetedSearch
           className="mb-8 hidden lg:block"
           facets={search.facets.items}
           headingId="desktop-filter-heading"
           pageType="brand"
-        />
+        /> */}
 
         <section
           aria-labelledby="product-heading"

@@ -270,7 +270,7 @@
   },
   "Cart": {
     "title": "Cart",
-    "heading": "Your cart",
+    "heading": "Cart",
     "empty": "Your cart is empty",
     "emptyDetails": "Looks like you have not added anything to your cart. Go ahead & explore top categories",
     "proceedToCheckout": "Proceed to checkout",

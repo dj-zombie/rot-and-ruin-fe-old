@@ -30,7 +30,7 @@ export default async function Search(props: Props) {
   if (!searchTerm) {
     return (
       <>
-        <h1 className="mb-3 text-4xl font-black lg:text-5xl">{t('heading')}</h1>
+        <h1 className="mb-3 text-4xl gothic-title lg:text-5xl">{t('heading')}</h1>
         <SearchForm />
       </>
     );
@@ -77,12 +77,12 @@ export default async function Search(props: Props) {
       </div>
 
       <div className="grid grid-cols-4 gap-8">
-        <FacetedSearch
+        {/* <FacetedSearch
           className="mb-8 hidden lg:block"
           facets={search.facets.items}
           headingId="desktop-filter-heading"
           pageType="search"
-        />
+        /> */}
         <section
           aria-labelledby="product-heading"
           className="col-span-4 group-has-[[data-pending]]:animate-pulse lg:col-span-3"

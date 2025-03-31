@@ -71,7 +71,7 @@ export const Header = async ({ cart }: Props) => {
             trigger={
               <Button
                 aria-label={t('Account.account')}
-                className="p-3 text-white hover:bg-transparent hover:text-primary"
+                className="p-3 text-white hover:bg-transparent hover:text-primary border-none"
                 variant="subtle"
               >
                 <User>

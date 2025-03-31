@@ -33,7 +33,7 @@ const Button = forwardRef<ComponentRef<'button'>, Props>(
       <Comp
         className={cn(
           // 'relative flex w-full items-center justify-center border-2 border-[#8a0303] px-[30px] py-2.5 text-base font-semibold leading-6 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#8a0303] disabled:border-gray-400',
-          'relative flex w-full items-center justify-center border-2 border-[#8a0303] px-[30px] py-2.5 text-[#F1F1F1] leading-6 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#8a0303] disabled:border-gray-400',
+          'relative flex w-full items-center justify-center border-2 border-[#8a0303] px-[30px] py-2.5 text-[#F1F1F1] leading-6 focus-visible:outline-none disabled:border-gray-400',
           variant === 'primary' &&
             // 'bg-[#8a0303] text-white hover:border-[#8a0303] hover:bg-[#8a0303] disabled:bg-gray-400 disabled:hover:border-gray-400 disabled:hover:bg-gray-400',
             'bg-[#8a0303] text-white rounded-sm text-sm uppercase tracking-wider',
@@ -41,7 +41,8 @@ const Button = forwardRef<ComponentRef<'button'>, Props>(
             'bg-transparent text-primary hover:border-[#8a0303] hover:bg-[#8a0303] hover:bg-opacity-10 hover:text-white disabled:text-gray-400 disabled:hover:border-gray-400 disabled:hover:bg-transparent disabled:hover:text-gray-400',
           variant === 'subtle' &&
             // 'border-none bg-transparent text-primary hover:bg-[#8a0303] hover:bg-opacity-10 hover:text-secondary disabled:text-gray-400 disabled:hover:bg-transparent disabled:hover:text-gray-400',
-            'bg-black/50 text-white px-8 py-3 rounded-sm text-lg uppercase tracking-wider border border-[#8a0303] animate-pulse-glow',
+            // 'bg-black/50 text-white px-8 py-3 rounded-sm text-lg uppercase tracking-wider border border-[#8a0303]',
+            'bg-black/50 text-white px-8 py-3 rounded-sm text-lg uppercase tracking-wider',
           className,
         )}
         disabled={disabled || loading}

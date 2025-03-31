@@ -56,7 +56,7 @@ export default async function Maintenance({ params }: Props) {
   if (!storeSettings) {
     return (
       <Container>
-        <h1 className="my-4 text-4xl font-black lg:text-5xl">{t('message')}</h1>
+        <h1 className="my-4 text-4xl gothic-title lg:text-5xl">{t('message')}</h1>
       </Container>
     );
   }
@@ -67,7 +67,7 @@ export default async function Maintenance({ params }: Props) {
     <Container>
       <StoreLogo data={storeSettings} />
 
-      <h1 className="my-8 text-4xl font-black lg:text-5xl">{t('message')}</h1>
+      <h1 className="my-8 text-4xl gothic-title lg:text-5xl">{t('message')}</h1>
 
       {Boolean(statusMessage) && <p className="mb-4">{statusMessage}</p>}
 

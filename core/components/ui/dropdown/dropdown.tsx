@@ -32,7 +32,7 @@ const Dropdown = ({ align = 'center', className, items, trigger }: Props) => {
       <DropdownMenu.Portal>
         <DropdownMenu.Content
           align={align}
-          className="z-50 bg-white p-4 text-base shadow-md outline-none hover:focus-visible:ring-0 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
+          className="z-50 bg-black/90 p-4 text-base shadow-md outline-none hover:focus-visible:ring-0 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
           sideOffset={4}
         >
           {items.map((item) =>

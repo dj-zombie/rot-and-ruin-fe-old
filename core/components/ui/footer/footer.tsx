@@ -65,6 +65,14 @@ const Footer = ({
               <h3 className="mb-4 text-lg gothic-title">{section.title}</h3>
               {/* <ul className="flex flex-col gap-4"> */}
               <ul className="space-y-2 text-sm">
+                <li>
+                  <CustomLink href="/blog">Blog</CustomLink>
+                </li>
+                <li>
+                  <CustomLink href="/about-us">About Us</CustomLink>
+                </li>
+              </ul>
+              <ul className="space-y-2 text-sm">
                 {section.links.map((link) => (
                   <li key={link.href}>
                     <CustomLink href={link.href}>{link.label}</CustomLink>
