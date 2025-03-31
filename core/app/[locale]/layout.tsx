@@ -1,11 +1,10 @@
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Rubik_Glitch } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { PropsWithChildren } from 'react';
-
 import '../globals.css';
 
 import { client } from '~/client';
@@ -19,6 +18,13 @@ const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-inter',
+});
+
+const rubikGlitch = Rubik_Glitch({
+  weight: '400',
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-gothic',
 });
 
 const RootLayoutMetadataQuery = graphql(`
@@ -94,11 +100,16 @@ export default async function RootLayout({ params, children }: Props) {
   const messages = await getMessages();
 
   return (
-    <html className={`${inter.variable} font-sans`} lang={locale}>
+    <html className={`${inter.variable} ${rubikGlitch.variable} font-sans`} lang={locale}>
       <body className="flex h-screen min-w-[375px] flex-col">
         <Notifications />
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <Providers>{children}</Providers>
+          <Providers>
+            {/* Preserve the content structure while ensuring compatibility with Catalyst */}
+            <div className="flex flex-col min-h-screen bg-gradient-to-b from-[#0a0000] to-[#130005]">
+              {children}
+            </div>
+          </Providers>
         </NextIntlClientProvider>
         <VercelComponents />
       </body>

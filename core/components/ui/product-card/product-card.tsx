@@ -56,7 +56,7 @@ const ProductCard = ({
   name,
   ...props
 }: Props) => (
-  <div className={cn('group relative flex flex-col overflow-visible', className)} {...props}>
+  <div className={cn('group relative flex flex-col overflow-visible product-card p-4', className)} {...props}>
     <div className="relative flex justify-center pb-3">
       <div
         className={cn('relative flex-auto', {
@@ -81,7 +81,7 @@ const ProductCard = ({
     </div>
     <div className={cn('flex flex-1 flex-col gap-1', Boolean(addToCart) && 'justify-end')}>
       {subtitle ? <p className="text-base text-gray-500">{subtitle}</p> : null}
-      <h3 className="text-xl font-bold lg:text-2xl">
+      <h3 className="text-xl gothic-title lg:text-2xl">
         <Link
           className="focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-primary/20 focus-visible:ring-0"
           href={href}

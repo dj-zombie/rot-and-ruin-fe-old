@@ -11,9 +11,9 @@ const config = {
         transparent: 'transparent',
         current: 'currentColor',
         black: '#000000',
-        primary: '#053FB0',
-        secondary: '#3071EF',
-        white: '#FFFFFF',
+        primary: '8a0303',
+        secondary: '#2a000a',
+        white: '#F1F1F1',
         error: {
           DEFAULT: '#AD0000',
           secondary: '#C62828',
@@ -24,7 +24,7 @@ const config = {
         },
         gray: {
           100: '#F1F3F5',
-          200: '#CFD8DC',
+          200: 'oklab(39.9245% .141513 .078264/.3)',
           300: '#AFBAC5',
           400: '#90A4AE',
           500: '#546E7A',
@@ -35,7 +35,7 @@ const config = {
         sans: ['var(--font-inter)'],
       },
       borderColor: {
-        DEFAULT: '#CFD8DC',
+        DEFAULT: '#350101',
       },
       keyframes: {
         revealVertical: {

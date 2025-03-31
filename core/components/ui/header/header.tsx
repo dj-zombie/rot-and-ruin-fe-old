@@ -53,7 +53,7 @@ const Header = ({
   search,
 }: Props) => (
   <div className={cn('relative', className)}>
-    <header className="flex h-[92px] items-center justify-between gap-1 overflow-y-visible bg-white px-4 2xl:container sm:px-10 lg:gap-8 lg:px-12 2xl:mx-auto 2xl:px-0">
+    <header className="flex h-[92px] items-center justify-between gap-1 overflow-y-visible bg-black/95 px-4 2xl:container sm:px-10 lg:gap-8 lg:px-12 2xl:mx-auto 2xl:px-0">
       <CustomLink className="overflow-hidden text-ellipsis py-3" href="/">
         {typeof logo === 'object' ? (
           <Image
@@ -65,7 +65,16 @@ const Header = ({
             width={155}
           />
         ) : (
-          <span className="truncate text-2xl font-black">{logo}</span>
+          // <span className="truncate text-2xl font-black">{logo}</span>
+          <h1 className="gothic-title text-3xl tracking-wider text-[#8a0303] hover:text-red-500 transition-colors duration-300 flex items-center">
+            <span>R</span>
+            <span className="relative flex items-center justify-center mx-1 origin-center transform rotate-360" style={{ display: 'inline-block' }}>
+              <svg width="18" height="24" viewBox="0 0 18 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 2H11V16H16V20H11V24H7V20H2V16H7V2Z" />
+              </svg>
+            </span>
+            <span className="transform scale-x-[-1]">R</span>
+          </h1>
         )}
       </CustomLink>
 
@@ -120,7 +129,7 @@ const Header = ({
           )}
         </NavigationMenuPrimitive.List>
 
-        <NavigationMenuPrimitive.Viewport className="absolute start-0 top-full z-50 w-full bg-white pb-12 pt-6 shadow-xl duration-200 animate-in slide-in-from-top-5" />
+        <NavigationMenuPrimitive.Viewport className="absolute start-0 top-full z-50 w-full bg-[#8a0303]/25 backdrop-blur-md pb-12 pt-6 shadow-xl duration-200 animate-in slide-in-from-top-5" />
       </NavigationMenuPrimitive.Root>
 
       <div className="flex items-center gap-2 lg:gap-4">

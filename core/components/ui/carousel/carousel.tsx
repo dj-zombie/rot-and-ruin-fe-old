@@ -108,7 +108,7 @@ const Carousel = ({ className, title, pageSize = 4, products, ...props }: Props)
       {...props}
     >
       <div className="flex items-center justify-between">
-        <h2 className="text-3xl font-black lg:text-4xl" id={titleId}>
+        <h2 className="text-2xl sm:text-3xl gothic-title sinister-text" id={titleId}>
           {title}
         </h2>
         <span className="no-wrap flex">
@@ -174,8 +174,8 @@ const Carousel = ({ className, title, pageSize = 4, products, ...props }: Props)
             aria-label={t('goto', { n: index + 1 })}
             aria-selected={selectedSnapIndex === index}
             className={cn(
-              "h-7 w-7 p-0.5 after:block after:h-0.5 after:w-full after:bg-gray-400 after:content-[''] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20",
-              selectedSnapIndex === index && 'after:bg-black',
+              "h-7 w-7 p-0.5 after:block after:h-0.5 after:w-full after:bg-secondary after:content-[''] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20",
+              selectedSnapIndex === index && 'after:bg-[#8a0303]',
             )}
             key={index}
             onClick={() => api?.scrollTo(index)}

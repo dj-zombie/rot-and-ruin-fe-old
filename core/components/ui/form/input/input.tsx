@@ -3,6 +3,8 @@ import { ComponentPropsWithRef, ComponentRef, forwardRef, ReactNode } from 'reac
 
 import { cn } from '~/lib/utils';
 
+// Enhanced input component for BigCommerce Catalyst compatibility
+
 interface Props extends ComponentPropsWithRef<'input'> {
   error?: boolean;
   icon?: ReactNode;

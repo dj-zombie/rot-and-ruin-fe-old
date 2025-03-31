@@ -56,12 +56,13 @@ const Footer = ({
 
   return (
     <footer className={cn('2xl:container 2xl:mx-auto', className)} {...props}>
-      <section className="flex flex-col gap-8 border-t border-gray-200 px-4 py-10 sm:px-10 md:flex-row lg:gap-4 lg:px-12 2xl:px-0">
+      <section className="flex flex-col gap-8 border-t border-gray-200 px-4 py-10 sm:px-10 md:flex-row lg:gap-4 lg:px-12 2xl:px-0 bg-black/60">
         <nav className="grid flex-auto auto-cols-fr gap-8 sm:grid-flow-col">
           {sections.map((section) => (
             <div key={section.title}>
-              <h3 className="mb-4 text-lg font-bold">{section.title}</h3>
-              <ul className="flex flex-col gap-4">
+              <h3 className="mb-4 text-lg gothic-title">{section.title}</h3>
+              {/* <ul className="flex flex-col gap-4"> */}
+              <ul className="space-y-2 text-sm">
                 {section.links.map((link) => (
                   <li key={link.href}>
                     <CustomLink href={link.href}>{link.label}</CustomLink>
@@ -73,7 +74,7 @@ const Footer = ({
         </nav>
         <div className="flex flex-col gap-4 md:order-first md:grow">
           {Boolean(logo) && (
-            <h3>
+            <h3 className="gothic-title font-normal">
               {typeof logo === 'object' ? (
                 <Image
                   alt={logo.altText}

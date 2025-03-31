@@ -130,11 +130,11 @@ const Slideshow = ({ className, interval = 15_000, slides }: Props) => {
                 )}
                 <div
                   className={cn(
-                    'flex flex-col gap-4 px-12 pb-48 pt-36',
-                    !slide.image && 'bg-gray-100',
+                    'flex flex-col gap-4 px-12 pb-48 pt-36 bg-black/50',
+                    !slide.image && 'bg-black/50',
                   )}
                 >
-                  <h2 className="text-5xl font-black lg:text-6xl">{slide.title}</h2>
+                  <h2 className="text-5xl gothic-title lg:text-6xl">{slide.title}</h2>
                   {Boolean(slide.description) && <p className="max-w-xl">{slide.description}</p>}
                   {slide.cta && (
                     <Button asChild className="w-fit">

@@ -4,6 +4,7 @@ import { PropsWithChildren, Suspense } from 'react';
 import { Footer } from '~/components/footer/footer';
 import { Header, HeaderSkeleton } from '~/components/header';
 import { Cart } from '~/components/header/cart';
+import Hero from '~/components/ui/hero/Hero';
 
 interface Props extends PropsWithChildren {
   params: Promise<{ locale: string }>;
@@ -20,7 +21,9 @@ export default async function DefaultLayout({ params, children }: Props) {
         <Header cart={<Cart />} />
       </Suspense>
 
+
       <main className="flex-1 px-4 2xl:container sm:px-10 lg:px-12 2xl:mx-auto 2xl:px-0">
+      <Hero />
         {children}
       </main>
 
