@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
-import Image from 'next/image';
+// import Image from 'next/image';
+import { Image } from '~/components/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 // import { Suspense } from 'react';
@@ -112,12 +113,11 @@ const Hero = () => {
         className="absolute opacity-0 pointer-events-none"
       />
       <Image
-        src="/images/rotandruin.png"
+        // src="/images/rotandruin.png"
+        src="https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/rotandruin.png"
         alt=""
-        priority
-        width={1}
-        height={1}
-        quality={1}
+        width={400}
+        height={400}
         className="absolute opacity-0 pointer-events-none"
       />
       
@@ -151,7 +151,7 @@ const Hero = () => {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image 
-          src={isMobile ? "/images/hero-background.jpeg" : "/images/hero-background.jpg"}
+          src={isMobile ? "https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpeg?t=1743411101" : "https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpg?t=1743411014"}
           alt="Dark gothic background" 
           fill
           priority={true}
@@ -162,7 +162,7 @@ const Hero = () => {
       </div>
 
       {/* Blood splatters */}
-      <div className="absolute top-20 left-10 md:left-40 w-40 h-40 opacity-20 pointer-events-none">
+      {/* <div className="absolute top-20 left-10 md:left-40 w-40 h-40 opacity-20 pointer-events-none">
         <Image 
           src="/images/blood-splatter-1.png" 
           alt="" 
@@ -181,7 +181,7 @@ const Hero = () => {
           className="w-full h-full object-contain"
           priority={false}
         />
-      </div>
+      </div> */}
 
       {/* Content */}
       <motion.div 
@@ -193,7 +193,7 @@ const Hero = () => {
         variants={flickerAnimationVariants}
       >
         <Image
-          src="/images/rotandruin.png"
+          src="https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/rotandruin.png"
           alt="Rot and Ruin logo"
           width={600}
           height={600}

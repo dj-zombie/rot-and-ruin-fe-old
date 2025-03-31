@@ -94,7 +94,7 @@ const Gallery = ({ className, images, defaultImageIndex = 0 }: Props) => {
               <Image
                 alt={image.altText}
                 className={cn(
-                  'flex h-full w-full cursor-pointer items-center justify-center border-2 object-contain hover:border-primary',
+                  'flex w-full cursor-pointer items-center justify-center border-2 object-contain hover:border-primary',
                   isActive && 'border-primary',
                 )}
                 height={94}

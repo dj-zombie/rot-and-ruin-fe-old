@@ -106,7 +106,7 @@ export default async function RootLayout({ params, children }: Props) {
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Providers>
             {/* Preserve the content structure while ensuring compatibility with Catalyst */}
-            <div className="flex flex-col min-h-screen bg-gradient-to-b from-[#0a0000] to-[#130005]">
+            <div className="flex flex-col min-h-screen">
               {children}
             </div>
           </Providers>

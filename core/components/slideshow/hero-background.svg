@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGradient" cx="50%" cy="50%" r="70%" fx="50%" fy="50%">
+      <stop offset="0%" stop-color="#1a0000" />
+      <stop offset="70%" stop-color="#0a0000" />
+      <stop offset="100%" stop-color="#000000" />
+    </radialGradient>
+    <filter id="distortion">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" seed="5" stitchTiles="stitch"/>
+      <feDisplacementMap in="SourceGraphic" scale="20" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  
+  <!-- Dark background -->
+  <rect width="100%" height="100%" fill="url(#bgGradient)"/>
+  
+  <!-- Subtle hand silhouettes -->
+  <g opacity="0.15" filter="url(#distortion)">
+    <!-- Left reaching hand -->
+    <path d="M200,700 C220,650 250,600 270,550 C300,500 320,480 330,460 Q350,430 370,450 Q390,470 380,500 Q370,530 350,550 Q330,570 310,600 Q290,630 285,650 Q280,670 290,690 Q300,710 280,720 Q260,730 240,720 Q220,710 200,700 Z" fill="#333"/>
+    
+    <!-- Right reaching hand -->
+    <path d="M1000,700 C980,650 950,600 930,550 C900,500 880,480 870,460 Q850,430 830,450 Q810,470 820,500 Q830,530 850,550 Q870,570 890,600 Q910,630 915,650 Q920,670 910,690 Q900,710 920,720 Q940,730 960,720 Q980,710 1000,700 Z" fill="#333"/>
+    
+    <!-- Center rising hand -->
+    <path d="M600,800 C580,750 570,700 560,650 C550,600 540,580 530,560 Q520,540 530,520 Q540,500 550,520 Q560,540 570,560 Q580,580 590,610 Q600,640 605,670 Q610,700 600,720 Q590,740 600,760 Q610,780 600,800 Z" fill="#333"/>
+  </g>
+  
+  <!-- Gothic ruins silhouette -->
+  <g opacity="0.3" filter="url(#distortion)">
+    <!-- Castle tower left -->
+    <path d="M100,400 L100,800 L200,800 L200,350 L180,320 L150,320 L130,350 L130,450 L140,450 L140,350 L170,350 L170,800 L130,800 L130,500 L100,500 Z" fill="#222"/>
+    
+    <!-- Castle tower right -->
+    <path d="M1100,400 L1100,800 L1000,800 L1000,350 L1020,320 L1050,320 L1070,350 L1070,450 L1060,450 L1060,350 L1030,350 L1030,800 L1070,800 L1070,500 L1100,500 Z" fill="#222"/>
+    
+    <!-- Arched window silhouettes -->
+    <path d="M300,500 L300,800 L400,800 L400,500 Q350,400 300,500 Z" fill="#222"/>
+    <path d="M500,550 L500,800 L580,800 L580,550 Q540,470 500,550 Z" fill="#222"/>
+    <path d="M700,530 L700,800 L780,800 L780,530 Q740,450 700,530 Z" fill="#222"/>
+    <path d="M900,520 L900,800 L980,800 L980,520 Q940,440 900,520 Z" fill="#222"/>
+  </g>
+  
+  <!-- Mist at the bottom -->
+  <rect x="0" y="650" width="1200" height="150" fill="url(#bgGradient)" opacity="0.7" filter="url(#distortion)"/>
+</svg>
