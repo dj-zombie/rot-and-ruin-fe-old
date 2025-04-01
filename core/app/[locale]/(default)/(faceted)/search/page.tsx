@@ -76,7 +76,7 @@ export default async function Search(props: Props) {
         </div>
       </div>
 
-      <div className="grid grid-cols-4 gap-8">
+      <div className="grid grid-cols-3 gap-8">
         {/* <FacetedSearch
           className="mb-8 hidden lg:block"
           facets={search.facets.items}

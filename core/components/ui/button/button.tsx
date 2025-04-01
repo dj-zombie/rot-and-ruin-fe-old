@@ -33,7 +33,7 @@ const Button = forwardRef<ComponentRef<'button'>, Props>(
       <Comp
         className={cn(
           // 'relative flex w-full items-center justify-center border-2 border-[#8a0303] px-[30px] py-2.5 text-base font-semibold leading-6 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#8a0303] disabled:border-gray-400',
-          'relative flex w-full items-center justify-center border-2 border-[#8a0303] px-[30px] py-2.5 text-[#F1F1F1] leading-6 focus-visible:outline-none disabled:border-gray-400',
+          'relative flex w-full items-center justify-center border-2 border-[#8a0303] px-[20px] py-2.5 text-[#F1F1F1] leading-6 focus-visible:outline-none disabled:border-gray-400',
           variant === 'primary' &&
             // 'bg-[#8a0303] text-white hover:border-[#8a0303] hover:bg-[#8a0303] disabled:bg-gray-400 disabled:hover:border-gray-400 disabled:hover:bg-gray-400',
             'bg-[#8a0303] text-white rounded-sm text-sm uppercase tracking-wider',

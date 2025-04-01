@@ -318,7 +318,9 @@ body::before {
 }
 
 
-input[type="text"] {
+input[type="text"],
+input[type="email"],
+input[type="password"] {
   background: #000;
   color: #fff;
 }
@@ -328,4 +330,15 @@ input[type="text"]:focus-visible {
 }
 input[type="text"]:focus-visible:ring-4 {
   ring-color: none;
+}
+
+input:-internal-autofill-selected {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+.rc-anchor-light {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--foreground);
 }

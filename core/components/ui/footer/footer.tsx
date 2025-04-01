@@ -55,6 +55,16 @@ const Footer = ({
 }: Props) => {
   const t = useTranslations('Components.Footer');
 
+  sections[2].links.push({
+    href: '/blog',
+    label: 'Blog',
+  });
+  sections[2].links.push({
+    href: '/about-us',
+    label: 'About Us',
+  });
+
+  console.log(sections);
   return (
     // <footer className={cn('2xl:container 2xl:mx-auto', className)} {...props}>
     <footer className={cn('', className)} {...props}>
@@ -63,15 +73,6 @@ const Footer = ({
           {sections.map((section) => (
             <div key={section.title}>
               <h3 className="mb-4 text-lg gothic-title">{section.title}</h3>
-              {/* <ul className="flex flex-col gap-4"> */}
-              <ul className="space-y-2 text-sm">
-                <li>
-                  <CustomLink href="/blog">Blog</CustomLink>
-                </li>
-                <li>
-                  <CustomLink href="/about-us">About Us</CustomLink>
-                </li>
-              </ul>
               <ul className="space-y-2 text-sm">
                 {section.links.map((link) => (
                   <li key={link.href}>

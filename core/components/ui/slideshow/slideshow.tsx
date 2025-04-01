@@ -130,7 +130,7 @@ const Slideshow = ({ className, interval = 15_000, slides }: Props) => {
                 )}
                 <div
                   className={cn(
-                    'flex flex-col gap-4 px-12 pb-48 pt-36 bg-black/50',
+                    'flex flex-col gap-y-16 px-12 pb-48 pt-36 bg-black/50',
                     !slide.image && 'bg-black/50',
                   )}
                 >

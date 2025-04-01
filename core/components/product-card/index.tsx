@@ -20,7 +20,7 @@ export const ProductCard = ({
   imageSize = 'square',
   imagePriority = false,
   showCart = true,
-  showCompare = true,
+  showCompare = false,
 }: Props) => {
   const format = useFormatter();
 

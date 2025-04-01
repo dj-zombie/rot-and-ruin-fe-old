@@ -33,7 +33,7 @@ export const MobileNav = ({ links, logo }: Props) => {
         <Button
           aria-controls="nav-menu"
           aria-label={t('toggle')}
-          className="group bg-transparent p-3 text-white hover:bg-transparent hover:text-primary lg:hidden"
+          className="group bg-transparent p-3 text-white hover:bg-transparent hover:text-[#8a0303] lg:hidden border-none"
           variant="subtle"
         >
           <Menu />
