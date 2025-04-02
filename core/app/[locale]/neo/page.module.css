@@ -74,6 +74,7 @@
   transform: translateY(10px);
   transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
   transition-delay: 0.3s;
+  text-transform: uppercase;
 }
 
 .prose h1 {
@@ -81,7 +82,8 @@
   transform: translateY(10px);
   transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
   transition-delay: 0.4s;
-  font-family: var(--font-gothic);
+  font-family: var(--font-gothic) !important;
+  font-weight: 400 !important;
 }
 
 .button-group {
@@ -169,8 +171,9 @@
 
 .h1 {
   font-size: 3rem;
-  font-weight: 700;
+  font-weight: 400;
   margin: 0.5rem 0;
+  font-family: var(--font-gothic) !important;
 }
 
 .h6 {
@@ -178,6 +181,7 @@
   font-weight: 500;
   margin: 0;
   opacity: 0.8;
+  text-transform: uppercase;
 }
 
 .slideshow__slide.is-selected .prose {
@@ -188,6 +192,7 @@
 .slideshow__slide.is-selected .prose h6 {
   opacity: 1;
   transform: translateY(0);
+  text-transform: uppercase;
 }
 
 .slideshow__slide.is-selected .prose h1 {
@@ -213,6 +218,7 @@
   transform: translateY(10px);
   transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
   transition-delay: 0.1s;
+  text-transform: uppercase;
 }
 
 .slideshow__slide:not(.is-selected) .prose h1 {
