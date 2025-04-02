@@ -23,6 +23,9 @@ export default function VideoMedia({ src, poster, aspectRatio = 1.775, className
       video.addEventListener('pause', () => setIsPlaying(false));
       video.addEventListener('canplay', () => video.play());
 
+      // Ensure video plays on mount
+      video.play().catch(() => {});
+
       return () => {
         video.removeEventListener('loadedmetadata', () => setIsLoaded(true));
         video.removeEventListener('play', () => setIsPlaying(true));
@@ -37,43 +40,25 @@ export default function VideoMedia({ src, poster, aspectRatio = 1.775, className
       className={`relative ${className}`}
       style={{
         '--aspect-ratio': aspectRatio,
-        '--play-button-background': '#000000',
-        opacity: isLoaded ? 1 : 0,
-        transform: isLoaded ? 'scale(1)' : 'scale(0.95)',
-        transition: 'opacity 0.3s ease, transform 0.3s ease',
-        position: 'relative',
         width: '100%',
         height: '100%',
+        position: 'relative',
         overflow: 'hidden'
       }}
     >
       <video
         ref={videoRef}
-        playsInline
-        muted
-        preload="metadata"
+        src={src}
         autoPlay
         loop
-        className="w-full h-full object-cover"
+        muted
+        playsInline
         style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
           width: '100%',
           height: '100%',
           objectFit: 'cover'
         }}
-      >
-        <source src={src} type="video/mp4" />
-        {poster && (
-          <img
-            src={poster}
-            alt="Video preview"
-            className="w-full h-full object-cover"
-            style={{ display: isLoaded ? 'none' : 'block' }}
-          />
-        )}
-      </video>
+      />
     </div>
   );
 }

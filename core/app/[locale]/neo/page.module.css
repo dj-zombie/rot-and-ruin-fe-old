@@ -21,6 +21,7 @@
   position: relative;
   width: 100%;
   height: 100%;
+  overflow: hidden;
 }
 
 .content-over-media:before {
@@ -33,12 +34,32 @@
   pointer-events: none;
 }
 
+.content-over-media video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .slideshow__slide-content {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
   padding: 2rem;
+}
+
+.slideshow__slide[data-type="video"] .slideshow__slide-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 100%;
+  max-width: 780px;
+  padding: 0 2rem;
 }
 
 .prose {
@@ -60,6 +81,7 @@
   transform: translateY(10px);
   transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
   transition-delay: 0.4s;
+  font-family: var(--font-gothic);
 }
 
 .button-group {
@@ -85,21 +107,51 @@
   transform: translateX(-50%);
   display: flex;
   gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.page-dots--autoplay {
+  pointer-events: none;
 }
 
 .tap-area {
-  background: none;
-  border: none;
+  position: relative;
+  width: 8px;
+  height: 8px;
   padding: 0;
+  border: none;
+  background: none;
   cursor: pointer;
+  appearance: none;
+  outline: none;
+}
+
+.tap-area[aria-current="true"] {
+  pointer-events: auto;
+}
+
+.circular-progress {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.circular-progress circle {
+  transform-origin: center;
+  transition: stroke-dashoffset 0.5s ease-in-out;
 }
 
 .tap-area svg {
-  width: 8px;
-  height: 8px;
+  width: 100%;
+  height: 100%;
 }
 
-.tap-area circle {
+.tap-area svg circle {
   transition: all 0.3s ease;
 }
 
