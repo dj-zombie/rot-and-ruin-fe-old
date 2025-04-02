@@ -84,6 +84,7 @@
   transition-delay: 0.4s;
   font-family: var(--font-gothic) !important;
   font-weight: 400 !important;
+  text-transform: uppercase !important;
 }
 
 .button-group {

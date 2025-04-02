@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import Image from '~/components/image';
+import { Image } from '~/components/image';
 
 interface VideoMediaProps {
   src: string;
@@ -18,19 +18,24 @@ export default function VideoMedia({ src, poster, aspectRatio = 1.775, className
   useEffect(() => {
     const video = videoRef.current;
     if (video) {
-      video.addEventListener('loadedmetadata', () => setIsLoaded(true));
-      video.addEventListener('play', () => setIsPlaying(true));
-      video.addEventListener('pause', () => setIsPlaying(false));
-      video.addEventListener('canplay', () => video.play());
+      const handleLoadedMetadata = () => setIsLoaded(true);
+      const handlePlay = () => setIsPlaying(true);
+      const handlePause = () => setIsPlaying(false);
+      const handleCanPlay = () => video.play();
+
+      video.addEventListener('loadedmetadata', handleLoadedMetadata);
+      video.addEventListener('play', handlePlay);
+      video.addEventListener('pause', handlePause);
+      video.addEventListener('canplay', handleCanPlay);
 
       // Ensure video plays on mount
       video.play().catch(() => {});
 
       return () => {
-        video.removeEventListener('loadedmetadata', () => setIsLoaded(true));
-        video.removeEventListener('play', () => setIsPlaying(true));
-        video.removeEventListener('pause', () => setIsPlaying(false));
-        video.removeEventListener('canplay', () => video.play());
+        video.removeEventListener('loadedmetadata', handleLoadedMetadata);
+        video.removeEventListener('play', handlePlay);
+        video.removeEventListener('pause', handlePause);
+        video.removeEventListener('canplay', handleCanPlay);
       };
     }
   }, []);

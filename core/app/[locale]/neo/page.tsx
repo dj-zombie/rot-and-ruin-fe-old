@@ -7,9 +7,20 @@ import hero1 from './slide1.webp';
 import hero2 from './slide2.webp';
 import VideoMedia from '~/components/video-media';
 import { useState, useEffect } from 'react';
+import type { StaticImageData } from 'next/image';
+
+interface Slide {
+  type: 'image' | 'video';
+  image?: string | StaticImageData;
+  video?: string;
+  heading: string;
+  subheading: string;
+  cta: string;
+  ctaLink: string;
+}
 
 export default function NeoPage() {
-  const slides = [
+  const slides: Slide[] = [
     {
       type: 'image',
       image: hero1,
@@ -21,7 +32,7 @@ export default function NeoPage() {
     {
       type: 'video',
       video: 'https://neo4ic.com/cdn/shop/videos/c/vp/9be95eae6bb54886a62cf9a364ccd9e7/9be95eae6bb54886a62cf9a364ccd9e7.HD-1080p-7.2Mbps-44905473.mp4?v=0',
-      heading: 'engineered silhouettes',
+      heading: 'ENGINEERED DEATH',
       subheading: 'black on black',
       cta: 'See collection',
       ctaLink: '/collections/black-on-black'
@@ -48,7 +59,7 @@ export default function NeoPage() {
     }, 5000);
 
     return () => clearInterval(timer);
-  }, [isTransitioning]);
+  }, [isTransitioning, slides.length]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -65,10 +76,6 @@ export default function NeoPage() {
           className={cn(styles.slideshow, 'slideshow')}
           role="region"
           style={{
-            '--background': '0 0 0',
-            '--border-color': 'var(--text-color) / 0.15',
-            '--slideshow-progress-duration': '5s',
-            '--slideshow-progress-play-state': 'running',
             height: '100vh'
           }}
         >
@@ -82,8 +89,8 @@ export default function NeoPage() {
               )}
               role="group"
               style={{
-                '--text-color': '255 255 255',
-                '--border-color': 'var(--text-color) / 0.15'
+                '--text-color': 'rgb(255, 255, 255)',
+                '--border-color': 'rgba(255, 255, 255, 0.15)'
               }}
             >
               <div
@@ -95,7 +102,7 @@ export default function NeoPage() {
               >
                 {slide.type === 'image' ? (
                   <Image
-                    src={slide.image}
+                    src={slide.image as string | StaticImageData}
                     alt=""
                     fill
                     className="object-cover"
@@ -103,20 +110,17 @@ export default function NeoPage() {
                   />
                 ) : (
                   <VideoMedia
-                    src={slide.video}
+                    src={slide.video as string}
                     aspectRatio={1.775}
                     className="w-full h-full"
-                    autoPlay
-                    loop
-                    muted
                   />
                 )}
 
                 <div
                   className={cn(styles['slideshow__slide-content'], 'slideshow__slide-content', 'place-self-end-start', 'text-start', 'sm:place-self-end-start', 'sm:text-start')}
                   style={{
-                    '--text-color': '255 255 255',
-                    '--border-color': 'var(--text-color) / 0.15'
+                    '--text-color': 'rgb(255, 255, 255)',
+                    '--border-color': 'rgba(255, 255, 255, 0.15)'
                   }}
                 >
                   <div className={cn(styles.prose, 'prose')}>
@@ -126,9 +130,9 @@ export default function NeoPage() {
                       href={slide.ctaLink}
                       className={cn(styles.button, 'button')}
                       style={{
-                        '--button-background': '255 255 255',
-                        '--button-outline-color': '255 255 255',
-                        '--button-text-color': '0 0 0'
+                        '--button-background': 'rgb(255, 255, 255)',
+                        '--button-outline-color': 'rgb(255, 255, 255)',
+                        '--button-text-color': 'rgb(0, 0, 0)'
                       }}
                     >
                       {slide.cta}
@@ -142,8 +146,8 @@ export default function NeoPage() {
           <div
             className={cn(styles['page-dots'], 'page-dots', styles['page-dots--autoplay'])}
             style={{
-              '--text-color': '255 255 255',
-              '--border-color': 'var(--text-color) / 0.15'
+              '--text-color': 'rgb(255, 255, 255)',
+              '--border-color': 'rgba(255, 255, 255, 0.15)'
             }}
           >
             {slides.map((_, index) => (
