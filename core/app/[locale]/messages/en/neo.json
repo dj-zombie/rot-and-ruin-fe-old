@@ -1,0 +1,62 @@
+{
+  "heading": "Defy the World",
+  "subtitle": "Futurist clothing brand that creates high-quality, bold, and expressive graphic wear",
+  "cta": "Shop Now",
+  "collections": {
+    "heading": "Featured Collections",
+    "items": [
+      {
+        "title": "Holographic Collection"
+      },
+      {
+        "title": "Cyberpunk Collection"
+      },
+      {
+        "title": "Neon Collection"
+      }
+    ]
+  },
+  "featured": {
+    "heading": "Featured Products",
+    "items": [
+      {
+        "title": "Holographic T-Shirt",
+        "description": "A high-quality, bold, and expressive graphic t-shirt"
+      },
+      {
+        "title": "Neon Hoodie",
+        "description": "A high-quality, bold, and expressive graphic hoodie"
+      },
+      {
+        "title": "Cyber Jacket",
+        "description": "A high-quality, bold, and expressive graphic jacket"
+      },
+      {
+        "title": "Neon Leggings",
+        "description": "A high-quality, bold, and expressive graphic leggings"
+      }
+    ]
+  },
+  "footer": {
+    "about": {
+      "title": "About Us",
+      "description": "We are a futurist clothing brand that creates high-quality, bold, and expressive graphic wear"
+    },
+    "quickLinks": {
+      "title": "Quick Links",
+      "items": [
+        "Home",
+        "Collections",
+        "Products"
+      ]
+    },
+    "contact": {
+      "title": "Contact Us",
+      "email": "Email: info@neo4ic.com",
+      "phone": "Phone: 555-555-5555"
+    },
+    "social": {
+      "title": "Social Media"
+    }
+  }
+}
