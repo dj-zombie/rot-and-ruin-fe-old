@@ -106,41 +106,33 @@ export default function NeoPage() {
                     src={slide.video}
                     aspectRatio={1.775}
                     className="w-full h-full"
+                    autoPlay
+                    loop
+                    muted
                   />
                 )}
 
                 <div
-                  className={cn(styles['slideshow__slide-content'], 'slideshow__slide-content', 'place-self-end-start', 'text-start', 'sm:place-self-end-start', 'sm:text-start', styles['slideshow__slide-content--neo4ic'])}
+                  className={cn(styles['slideshow__slide-content'], 'slideshow__slide-content', 'place-self-end-start', 'text-start', 'sm:place-self-end-start', 'sm:text-start')}
                   style={{
                     '--text-color': '255 255 255',
-                    '--border-color': 'var(--text-color) / 0.15',
-                    '--slideshow__slide-content-margin-top': '20vh',
-                    '--slideshow__slide-content-margin-bottom': '10vh'
+                    '--border-color': 'var(--text-color) / 0.15'
                   }}
                 >
-                  <div className={cn(styles.prose, 'prose', styles['prose--neo4ic'])}>
-                    <p className={cn(styles.h6, 'h6', styles['h6--neo4ic'])}>{slide.subheading}</p>
-                    <p className={cn(styles.h1, 'h1', styles['h1--neo4ic'])}>{slide.heading}</p>
-                    <div
-                      className={cn(styles['button-group'], 'button-group', 'justify-start', 'sm:justify-start', styles['button-group--neo4ic'])}
+                  <div className={cn(styles.prose, 'prose')}>
+                    <p className={cn(styles.h6, 'h6')}>{slide.subheading}</p>
+                    <p className={cn(styles.h1, 'h1')}>{slide.heading}</p>
+                    <a
+                      href={slide.ctaLink}
+                      className={cn(styles.button, 'button')}
                       style={{
                         '--button-background': '255 255 255',
                         '--button-outline-color': '255 255 255',
                         '--button-text-color': '0 0 0'
                       }}
                     >
-                      <a
-                        className={cn(styles.button, 'button', styles['button--neo4ic'])}
-                        href={slide.ctaLink}
-                        style={{
-                          '--button-background': '255 255 255',
-                          '--button-outline-color': '255 255 255',
-                          '--button-text-color': '0 0 0'
-                        }}
-                      >
-                        {slide.cta}
-                      </a>
-                    </div>
+                      {slide.cta}
+                    </a>
                   </div>
                 </div>
               </div>
