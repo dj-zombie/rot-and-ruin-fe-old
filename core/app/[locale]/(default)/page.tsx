@@ -15,6 +15,7 @@ import { Suspense } from 'react';
 import { Image } from '~/components/image';
 import Link from 'next/link';
 import SubscribeForm from '~/components/subscribe-form';
+import { CustomDesignRequest } from '~/components/ui/custom-request';
 
 const HomePageQuery = graphql(
   `
@@ -161,6 +162,9 @@ export default async function Home({ params }: Props) {
           </div>
         </div>
       </section>
+      <div className="mt-2 md:mt-4 mx-auto max-w-6xl container text-center">
+        <CustomDesignRequest isOpen={true} />
+      </div>
 
     </div>
   );

@@ -14,6 +14,7 @@ import { RelatedProducts } from './_components/related-products';
 import { Reviews } from './_components/reviews';
 import { Warranty } from './_components/warranty';
 import { getProduct } from './page-data';
+import { CustomDesignRequest } from '~/components/ui/custom-request';
 
 interface Props {
   params: Promise<{ slug: string; locale: string }>;
@@ -116,6 +117,9 @@ export default async function Product(props: Props) {
       </Suspense>
 
       <ProductViewed product={product} />
+      <div className="mt-2 md:mt-4 mx-auto max-w-6xl container text-center">
+        <CustomDesignRequest isOpen={true} />
+      </div>
     </>
   );
 }
