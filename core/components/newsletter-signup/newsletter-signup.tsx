@@ -23,7 +23,7 @@ const NewsletterSignup = () => {
     try {
       // Using Shopify's customer creation endpoint to add subscribers
       // This will need to be connected to your Shopify Admin API
-      const response = await fetch('/api/newsletter-signup', {
+      const response = await fetch('/api/subscribe', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

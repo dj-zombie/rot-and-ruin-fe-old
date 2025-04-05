@@ -86,7 +86,7 @@ export default function Contact() {
       // If user opted for newsletter and form was successfully submitted
       if (formData.subscribeToNewsletter) {
         try {
-          await fetch('/api/newsletter-signup', {
+          await fetch('/api/subscribe', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
