@@ -22,7 +22,7 @@ export async function POST(req: Request) {
     // Send the contact email
     const mailData = {
       from: `${name} <${email}>`,
-      to: 'your@email.com',
+      to: 'kristoole@gmail.com',
       subject: `Contact Form: ${subject}`,
       text: `
 You’ve got a new message from rotandruin.com contact form:
