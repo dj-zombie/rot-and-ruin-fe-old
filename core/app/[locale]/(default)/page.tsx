@@ -14,6 +14,7 @@ import ProductImg2 from './product-2.png'
 import { Suspense } from 'react';
 import { Image } from '~/components/image';
 import Link from 'next/link';
+import SubscribeForm from '~/components/subscribe-form';
 
 const HomePageQuery = graphql(
   `
@@ -66,6 +67,7 @@ export default async function Home({ params }: Props) {
         <Hero />
       </Suspense>
 
+      <SubscribeForm />
       <div className="mt-4 md:mt-10 mx-auto max-w-6xl container">
         <Slideshow />
       </div>

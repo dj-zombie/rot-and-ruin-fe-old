@@ -342,3 +342,17 @@ input:-internal-autofill-selected {
   border: 1px solid var(--primary);
   color: var(--foreground);
 }
+
+/* styles/glow.css */
+.form-container input, .form-container button {
+  border: 2px solid #ff003c;
+  padding: 10px;
+  border-radius: 5px;
+  background-color: #222;
+  color: #fff;
+}
+
+.form-container input:focus, .form-container button:hover {
+  outline: none;
+  box-shadow: 0 0 10px #ff003c, 0 0 20px #ff003c;
+}
