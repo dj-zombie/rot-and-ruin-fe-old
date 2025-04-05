@@ -1,3 +1,5 @@
+// File: core/app/api/subscribe/route.tsx
+
 import { NextResponse } from 'next/server';
 import { prisma } from '~/lib/prisma'; // Import Prisma client
 import { v4 as uuidv4 } from 'uuid'; // For generating unique tokens
