@@ -123,7 +123,7 @@ export default function AboutPage() {
               transition={{ duration: 0.3 }}
             >
               <Link 
-                href="/shop" 
+                href="/shop-all" 
                 className="glowing-btn bg-[#8a0303] text-white px-6 py-3 uppercase tracking-wider self-start border border-[#8a0303] animate-pulse-glow"
               >
                 Enter The Void

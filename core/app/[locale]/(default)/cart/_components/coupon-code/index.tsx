@@ -114,7 +114,7 @@ export const CouponCode = ({ checkout }: Props) => {
         <span className="font-semibold">{t('couponCode')}</span>
         <Button
           aria-controls="coupon-code-form"
-          className="w-fit p-0 text-primary hover:bg-transparent"
+          className="w-fit p-0 text-primary hover:bg-transparent px-2"
           onClick={() => setShowAddCoupon((open) => !open)}
           variant="subtle"
         >

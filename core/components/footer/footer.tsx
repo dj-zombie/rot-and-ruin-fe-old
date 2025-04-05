@@ -4,6 +4,7 @@ import {
   SiInstagram,
   SiLinkedin,
   SiPinterest,
+  SiTiktok,
   SiX,
   SiYoutube,
 } from '@icons-pack/react-simple-icons';
@@ -28,11 +29,13 @@ import { VisaIcon } from './payment-icons/visa';
 const socialIcons: Record<string, { icon: JSX.Element }> = {
   Facebook: { icon: <SiFacebook title="Facebook" /> },
   Twitter: { icon: <SiX title="Twitter" /> },
-  X: { icon: <SiX title="X" /> },
+  // X: { icon: <SiX title="X" /> },
+  X: { icon: <SiTiktok title="TikTok" /> },
   Pinterest: { icon: <SiPinterest title="Pinterest" /> },
   Instagram: { icon: <SiInstagram title="Instagram" /> },
   LinkedIn: { icon: <SiLinkedin title="LinkedIn" /> },
   YouTube: { icon: <SiYoutube title="YouTube" /> },
+  TikTok: { icon: <SiTiktok title="TikTok" /> },
 };
 
 export const Footer = async () => {
@@ -54,7 +57,7 @@ export const Footer = async () => {
       })),
     },
     {
-      title: 'Brands',
+      title: 'Designs By',
       links: removeEdgesAndNodes(data.brands).map((brand) => ({
         label: brand.name,
         href: brand.path,

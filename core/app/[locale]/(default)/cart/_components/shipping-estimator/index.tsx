@@ -65,7 +65,7 @@ export const ShippingEstimator = ({ checkout, shippingCountries }: Props) => {
           ) : (
             <Button
               aria-controls="shipping-options"
-              className="w-fit p-0 text-primary hover:bg-transparent"
+              className="w-fit p-0 text-primary hover:bg-transparent px-2"
               onClick={() => setShowShippingInfo((open) => !open)}
               variant="subtle"
             >

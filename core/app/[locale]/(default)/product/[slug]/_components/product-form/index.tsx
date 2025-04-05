@@ -53,7 +53,7 @@ export const Submit = ({ data: product }: Props) => {
   const { isSubmitting } = formState;
 
   return (
-    <AddToCartButton data={product} loading={isSubmitting}>
+    <AddToCartButton className="glowing-btn" data={product} loading={isSubmitting}>
       <ShoppingCart className="mr-2" />
     </AddToCartButton>
   );

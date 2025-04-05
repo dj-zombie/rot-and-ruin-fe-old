@@ -54,8 +54,8 @@ const Header = ({
 }: Props) => (
   <div className={cn('relative', className)}>
     {/* <header className="flex h-[92px] items-center justify-between gap-1 overflow-y-visible bg-black/95 px-4 2xl:container sm:px-10 lg:gap-8 lg:px-12 2xl:mx-auto 2xl:px-0"> */}
-    <header className="flex w-full h-[60px] fixed top-0 left-0 z-50 items-center justify-between
-      gap-1 overflow-y-visible bg-black/85 px-4 sm:px-10 lg:gap-8 lg:px-12 2xl:mx-auto 2xl:px-8">
+    <header className="shadow-lg flex w-full h-[60px] fixed top-0 left-0 z-50 items-center justify-between
+      gap-1 overflow-y-visible bg-black/95 px-4 sm:px-10 lg:gap-8 lg:px-12 2xl:mx-auto 2xl:px-8 border-b border-primary">
       <CustomLink className="overflow-hidden text-ellipsis py-3 hover:no-underline" href="/">
         {typeof logo === 'object' ? (
           <Image

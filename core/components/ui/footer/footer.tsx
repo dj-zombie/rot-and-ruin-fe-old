@@ -55,13 +55,21 @@ const Footer = ({
 }: Props) => {
   const t = useTranslations('Components.Footer');
 
-  sections[2].links.push({
+  sections[2]?.links?.push({
     href: '/blog',
     label: 'Blog',
   });
-  sections[2].links.push({
-    href: '/about-us',
+  sections[2]?.links?.push({
+    href: '/about',
     label: 'About Us',
+  });
+  sections[2]?.links?.push({
+    href: '/policies',
+    label: 'Policies',
+  });
+  sections[2]?.links?.push({
+    href: '/contact',
+    label: 'Contact Us',
   });
 
   console.log(sections);

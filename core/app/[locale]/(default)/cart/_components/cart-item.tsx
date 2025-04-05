@@ -162,7 +162,7 @@ export const CartItem = ({ currencyCode, product }: Props) => {
         </div>
 
         <div className="flex-1">
-          <p className="text-base text-gray-500">{product.brand}</p>
+          <p className="text-base text-gray-500">Designed by: {product.brand}</p>
           <div className="flex flex-col gap-2 md:flex-row">
             <div className="flex flex-1 flex-col gap-2">
               <p className="text-xl font-bold md:text-2xl">{product.name}</p>

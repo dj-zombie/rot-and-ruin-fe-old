@@ -307,13 +307,13 @@ body::before {
 
 /* Link styles */
 @layer base {
-  a {
+  nav li a {
     color: var(--foreground);
   }
 
-  a:hover {
+  nav li a:hover {
     text-decoration: underline;
-    color: red;
+    color: var(--primary);
   }
 }
 
