@@ -67,8 +67,12 @@ export default async function Home({ params }: Props) {
         <Hero />
       </Suspense>
 
-      <SubscribeForm />
-      <div className="mt-4 md:mt-10 mx-auto max-w-6xl container">
+
+      <div className="mt-2 md:mt-4 mx-auto max-w-6xl container text-center">
+        <SubscribeForm />
+      </div>
+      
+      <div className="mt-2 md:mt-4 mx-auto max-w-6xl container">
         <Slideshow />
       </div>
 

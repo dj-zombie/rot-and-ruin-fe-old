@@ -24,7 +24,9 @@ export default function SubscribeForm() {
 
   return (
     <div className="form-container">
-      <h2 className="text-3xl text-center text-red-600">Join the Horde</h2>
+      <h2 className="text-3xl text-center text-red-600 gothic-title">Join the Horde</h2>
+      <p className="text-gray-400">Get exclusive access to new arrivals and limited editions and up to 20% on your first order*</p>
+      <small className="text-gray-200 text-sm">*Some items may not be eligible for discounts</small>
       <form onSubmit={handleSubmit}>
         <input
           type="email"
