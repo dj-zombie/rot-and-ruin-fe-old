@@ -32,9 +32,10 @@ export async function POST(req: Request) {
 
     // Send the verification email
     const data = await mg.messages.create(
-      'sandboxa53e77b0fa3d45fbb4cba371c24a7f95.mailgun.org', // Use your Mailgun sandbox domain
+      // 'sandboxa53e77b0fa3d45fbb4cba371c24a7f95.mailgun.org', // Use your Mailgun sandbox domain
+      'rotandruin.com',
       {
-        from: 'noreply@sandboxa53e77b0fa3d45fbb4cba371c24a7f95.mailgun.org',
+        from: 'Rot and Ruin <postmaster@rotandruin.com>',
         to: [email],
         subject: 'Please confirm your email address',
         text: `Please click the link to confirm your email: ${verificationLink}`,
