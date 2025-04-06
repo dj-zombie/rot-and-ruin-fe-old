@@ -20,7 +20,8 @@ export default async function DefaultLayout({ params, children }: Props) {
         <Header cart={<Cart />} />
       </Suspense>
 
-      <main className="flex-1 px-4 2xl:container sm:px-10 lg:px-12 2xl:mx-auto 2xl:px-0 pt-20 md:pt-30 overflow-hidden">
+      {/* <main className="flex-1 px-4 2xl:container sm:px-10 lg:px-12 2xl:mx-auto 2xl:px-0 pt-20 md:pt-30 overflow-hidden"> */}
+      <main className="flex-1 px-4 3xl:container sm:px-10 lg:px-12 2xl:mx-auto 3xl:px-0 pt-20 md:pt-30 overflow-hidden">
         {children}
       </main>
 

@@ -24,7 +24,8 @@ const Gallery = ({ className, images, defaultImageIndex = 0 }: Props) => {
 
   return (
     <div aria-live="polite" className={className}>
-      <figure className="relative aspect-square h-full max-h-[548px] w-full">
+      {/* <figure className="relative aspect-square h-full max-h-[548px] w-full"> */}
+      <figure className="relative aspect-square h-full w-full">
         {selectedImage ? (
           <Image
             alt={selectedImage.altText}

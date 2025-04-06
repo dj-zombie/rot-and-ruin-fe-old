@@ -69,11 +69,11 @@ export default async function Home({ params }: Props) {
       </Suspense>
 
 
-      <div className="mt-2 md:mt-4 mx-auto max-w-6xl container text-center">
+      <div className="mt-2 md:mt-4 mx-auto max-w-7xl container text-center">
         <SubscribeForm />
       </div>
       
-      <div className="mt-2 md:mt-4 mx-auto max-w-6xl container">
+      <div className="mt-2 md:mt-4 mx-auto max-w-7xl container bg-black p-2">
         <Slideshow />
       </div>
 

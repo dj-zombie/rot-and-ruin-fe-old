@@ -12,7 +12,7 @@ const Tag = ({ className, content, onRemove, ...props }: Props) => {
   return (
     <div
       className={cn(
-        'inline-flex h-[40px] flex-row items-center whitespace-nowrap bg-black/100',
+        'inline-flex h-[40px] flex-row items-center whitespace-nowrap bg-black/100 border',
         className,
       )}
       {...props}

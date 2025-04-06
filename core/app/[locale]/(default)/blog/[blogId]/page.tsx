@@ -81,8 +81,8 @@ export default async function Blog({ params }: Props) {
         </div>
       )}
 
-      <div className="mb-10 text-base" dangerouslySetInnerHTML={{ __html: blogPost.htmlBody }} />
-      <div className="mb-10 flex">
+      <div className="mb-10 text-base mt-20 blog-post" dangerouslySetInnerHTML={{ __html: blogPost.htmlBody }} />
+      <div className="mb-10 flex flex-wrap text-xs gap-2">
         {blogPost.tags.map((tag) => (
           <Link className="me-3 block cursor-pointer" href={`/blog/tag/${tag}`} key={tag}>
             <Tag content={tag} />

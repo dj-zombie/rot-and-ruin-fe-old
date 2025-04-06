@@ -122,10 +122,12 @@ export const HeaderSkeleton = () => (
       <div className="h-6 w-20 rounded bg-slate-200" />
       <div className="h-6 w-20 rounded bg-slate-200" />
     </div>
-    <div className="flex items-center gap-2 lg:gap-4">
+    {/* <div className="flex items-center gap-2 lg:gap-4"> */}
+    <div className="flex items-center">
       <div className="h-8 w-8 rounded-full bg-slate-200" />
 
-      <div className="flex gap-2 lg:gap-4">
+      {/* <div className="flex gap-2 lg:gap-4"> */}
+      <div className="flex items-center">
         <div className="h-8 w-8 rounded-full bg-slate-200" />
         <div className="h-8 w-8 rounded-full bg-slate-200" />
       </div>

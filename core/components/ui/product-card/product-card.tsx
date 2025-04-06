@@ -57,12 +57,13 @@ const ProductCard = ({
   ...props
 }: Props) => (
   <div className={cn('group relative flex flex-col overflow-visible product-card p-4', className)} {...props}>
-    <div className="relative flex justify-center pb-3">
+    <div className="relative flex justify-center pb-10">
       <div
         className={cn('relative flex-auto', {
           'aspect-square': imageSize === 'square',
           'aspect-[4/5]': imageSize === 'tall',
-          'aspect-[7/5]': imageSize === 'wide',
+          // 'aspect-[7/5]': imageSize === 'wide',
+          'aspect-[7/9]': imageSize === 'wide',
         })}
       >
         {image ? (

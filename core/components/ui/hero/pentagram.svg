@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800px" height="800px" viewBox="0 0 800 800" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="none" strokeWidth="1" fill="none" fill-rule="evenodd">
+        <path d="M400,30 L471.7,283.9 L739.4,283.9 L523.8,442.1 L595.6,696.0 L400,537.8 L204.4,696.0 L276.2,442.1 L60.6,283.9 L328.3,283.9 Z" stroke="#8a0303" strokeWidth="6"></path>
+        <path d="M400,150 L400,600" stroke="#8a0303" strokeWidth="3"></path>
+        <path d="M150,375 L650,375" stroke="#8a0303" strokeWidth="3"></path>
+        <path d="M204.4,696.0 L595.6,696.0" stroke="#8a0303" strokeWidth="3"></path>
+        <path d="M276.2,442.1 L523.8,442.1" stroke="#8a0303" strokeWidth="3"></path>
+        <path d="M328.3,283.9 L523.8,442.1" stroke="#8a0303" strokeWidth="3"></path>
+        <path d="M471.7,283.9 L276.2,442.1" stroke="#8a0303" strokeWidth="3"></path>
+        <path d="M739.4,283.9 L204.4,696.0" stroke="#8a0303" strokeWidth="3"></path>
+        <path d="M60.6,283.9 L595.6,696.0" stroke="#8a0303" strokeWidth="3"></path>
+        <circle cx="400" cy="400" r="250" stroke="#8a0303" strokeWidth="4" fill="none"></circle>
+    </g>
+</svg>

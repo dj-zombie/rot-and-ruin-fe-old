@@ -72,7 +72,6 @@ const Footer = ({
     label: 'Contact Us',
   });
 
-  console.log(sections);
   return (
     // <footer className={cn('2xl:container 2xl:mx-auto', className)} {...props}>
     <footer className={cn('', className)} {...props}>
@@ -80,8 +79,8 @@ const Footer = ({
         <nav className="grid flex-auto auto-cols-fr gap-8 sm:grid-flow-col">
           {sections.map((section) => (
             <div key={section.title}>
-              <h3 className="mb-4 text-lg gothic-title">{section.title}</h3>
-              <ul className="space-y-2 text-sm">
+              <h3 className="mb-4 text-xl gothic-title">{section.title}</h3>
+              <ul className="space-y-2">
                 {section.links.map((link) => (
                   <li key={link.href}>
                     <CustomLink href={link.href}>{link.label}</CustomLink>

@@ -133,9 +133,11 @@ const Header = ({
         <NavigationMenuPrimitive.Viewport className="absolute start-0 top-full z-50 w-full bg-slate-900/80 backdrop-blur-md pb-12 pt-6 shadow-xl duration-200 animate-in slide-in-from-top-5" />
       </NavigationMenuPrimitive.Root>
 
-      <div className="flex items-center gap-2 lg:gap-4">
+      {/* <div className="flex items-center gap-2 lg:gap-4"> */}
+      <div className="flex items-center gap-2 lg:gap-2">
         {search}
-        <nav className="flex gap-2 lg:gap-4">
+        {/* <nav className="flex gap-2 lg:gap-4"> */}
+        <nav className="flex items-center">
           {account}
           {cart}
         </nav>

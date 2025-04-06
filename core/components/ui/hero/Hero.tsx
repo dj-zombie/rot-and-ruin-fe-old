@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import { Image } from '~/components/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
+import pentagram from './pentagram.svg';
 // import { Suspense } from 'react';
 
 // Performance optimization: Move static variables outside component
@@ -136,7 +137,7 @@ const Hero = () => {
           >
             <div className="w-full h-full flex items-center justify-center">
               <Image 
-                src="/images/pentagram.svg" 
+                src={pentagram} 
                 alt="" 
                 width={800} 
                 height={800} 
