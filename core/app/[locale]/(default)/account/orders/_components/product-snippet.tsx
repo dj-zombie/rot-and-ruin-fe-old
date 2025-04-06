@@ -182,15 +182,15 @@ export const ProductSnippet = async ({
             />
           </div>
         )}
-        {!isImageAvailable && (
+        {/* {!isImageAvailable && (
           <div className={cn('relative aspect-square flex-auto', isExtended && 'h-20 md:h-36')}>
             <div className="flex h-full w-full items-center justify-center bg-gray-200 text-gray-500">
               <span className="text-center text-sm md:text-base">{t('comingSoon')}</span>
             </div>
           </div>
-        )}
+        )} */}
       </div>
-      <div className="flex flex-1 flex-col gap-1">
+      <div className="flex flex-1 flex-col gap-1 pt-6">
         {brand ? <p className={cn('text-base text-gray-500', brandSize)}>{brand}</p> : null}
         {isExtended ? (
           <div className="flex flex-col items-start justify-between md:flex-row">
