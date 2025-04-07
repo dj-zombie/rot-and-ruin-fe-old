@@ -16,8 +16,8 @@ const OPACITY_FACTOR = 0.0008; // Further reduced for subtler effect
 
 const Hero = () => {
   const heroRef = useRef<HTMLDivElement>(null);
-  const [flickerEffect, setFlickerEffect] = useState(false);
-  const [showPentagram, setShowPentagram] = useState(false);
+  // const [flickerEffect, setFlickerEffect] = useState(false);
+  const [showPentagram, setShowPentagram] = useState(true);
   // Use ref for scroll position to avoid re-renders
   const scrollYRef = useRef(0);
   
@@ -35,83 +35,84 @@ const Hero = () => {
   }), []);
   
   // Performance optimization: Use a throttled scroll handler
-  const handleScroll = useCallback(() => {
-    // Skip if last update was less than 16ms ago (60fps)
-    const now = Date.now();
-    if (now - (scrollYRef.current as any) < 16) return;
-    scrollYRef.current = now;
+  // const handleScroll = useCallback(() => {
+  //   // Skip if last update was less than 16ms ago (60fps)
+  //   const now = Date.now();
+  //   if (now - (scrollYRef.current as any) < 16) return;
+  //   scrollYRef.current = now;
     
-    if (heroRef.current) {
-      const scrollY = window.scrollY;
-      // Use transform: translate3d for hardware acceleration
-      heroRef.current.style.transform = `translate3d(0, ${scrollY * PARALLAX_FACTOR}px, 0)`;
-      heroRef.current.style.opacity = `${1 - scrollY * OPACITY_FACTOR}`;
-    }
-  }, []);
+  //   if (heroRef.current) {
+  //     const scrollY = window.scrollY;
+  //     // Use transform: translate3d for hardware acceleration
+  //     heroRef.current.style.transform = `translate3d(0, ${scrollY * PARALLAX_FACTOR}px, 0)`;
+  //     heroRef.current.style.opacity = `${1 - scrollY * OPACITY_FACTOR}`;
+  //   }
+  // }, []);
 
   const isMobile = useMemo(() => {
     return typeof window !== 'undefined' && window.innerWidth <= 768;
   }, []);
 
   // Delay initialization of effects for better LCP
-  useEffect(() => {
-    // Don't start animations until after main content is loaded
-    const timer = setTimeout(() => {
-      // Use requestAnimationFrame for flicker effect for better performance
-      let flickerRAF: number;
-      let lastFlickerTime = 0;
+  // useEffect(() => {
+  //   // Don't start animations until after main content is loaded
+  //   const timer = setTimeout(() => {
+  //     // Use requestAnimationFrame for flicker effect for better performance
+  //     let flickerRAF: number;
+  //     let lastFlickerTime = 0;
       
-      const animateFlicker = (timestamp: number) => {
-        if (timestamp - lastFlickerTime >= FLICKER_INTERVAL) {
-          // Reduce probability and intensity of flickering 
-          const shouldFlicker = Math.random() > 0.9; // Further reduced probability to 10%
-          setFlickerEffect(shouldFlicker);
-          lastFlickerTime = timestamp;
-        }
-        flickerRAF = requestAnimationFrame(animateFlicker);
-      };
+  //     const animateFlicker = (timestamp: number) => {
+  //       if (timestamp - lastFlickerTime >= FLICKER_INTERVAL) {
+  //         // Reduce probability and intensity of flickering 
+  //         const shouldFlicker = Math.random() > 0.9; // Further reduced probability to 10%
+  //         setFlickerEffect(shouldFlicker);
+  //         lastFlickerTime = timestamp;
+  //       }
+  //       flickerRAF = requestAnimationFrame(animateFlicker);
+  //     };
       
-      // Pentagram effect with RAF instead of setInterval
-      let pentagramRAF: number;
-      let lastPentagramTime = 0;
+  //     // Pentagram effect with RAF instead of setInterval
+  //     let pentagramRAF: number;
+  //     let lastPentagramTime = 0;
       
-      const animatePentagram = (timestamp: number) => {
-        if (timestamp - lastPentagramTime >= PENTAGRAM_INTERVAL) {
-          setShowPentagram(prev => !prev);
-          lastPentagramTime = timestamp;
-        }
-        pentagramRAF = requestAnimationFrame(animatePentagram);
-      };
+  //     const animatePentagram = (timestamp: number) => {
+  //       if (timestamp - lastPentagramTime >= PENTAGRAM_INTERVAL) {
+  //         setShowPentagram(prev => !prev);
+  //         lastPentagramTime = timestamp;
+  //       }
+  //       pentagramRAF = requestAnimationFrame(animatePentagram);
+  //     };
       
-      // Start animation loops
-      flickerRAF = requestAnimationFrame(animateFlicker);
-      pentagramRAF = requestAnimationFrame(animatePentagram);
+  //     // Start animation loops
+  //     flickerRAF = requestAnimationFrame(animateFlicker);
+  //     pentagramRAF = requestAnimationFrame(animatePentagram);
       
-      // Passive scroll listener for better performance
-      window.addEventListener('scroll', handleScroll, { passive: true });
+  //     // Passive scroll listener for better performance
+  //     window.addEventListener('scroll', handleScroll, { passive: true });
       
-      return () => {
-        cancelAnimationFrame(flickerRAF);
-        cancelAnimationFrame(pentagramRAF);
-        window.removeEventListener('scroll', handleScroll);
-      };
-    }, 500); // Delay animations by 500ms for better LCP
+  //     return () => {
+  //       cancelAnimationFrame(flickerRAF);
+  //       cancelAnimationFrame(pentagramRAF);
+  //       window.removeEventListener('scroll', handleScroll);
+  //     };
+  //   }, 500); // Delay animations by 500ms for better LCP
     
-    // Clean up the timer if component unmounts
-    return () => clearTimeout(timer);
-  }, [handleScroll]);
+  //   // Clean up the timer if component unmounts
+  //   return () => clearTimeout(timer);
+  // }, [handleScroll]);
 
   return (
     <div className="relative h-screen w-full overflow-hidden">
       {/* Preload critical images with low-quality placeholders */}
-      <Image
+      {/* <Image
+        // src={isMobile ? "/images/hero-background.jpeg" : "/images/hero-background.jpg"}
         src={isMobile ? "/images/hero-background.jpeg" : "/images/hero-background.jpg"}
         alt="Hero background"
         priority
         width={1}
         height={1}
         quality={1}
-        className="absolute opacity-0 pointer-events-none"
+        className="absolute opacity-0 pointer-events-none m-0"
       />
       <Image
         // src="/images/rotandruin.png"
@@ -119,21 +120,21 @@ const Hero = () => {
         alt=""
         width={400}
         height={400}
-        className="absolute opacity-0 pointer-events-none"
-      />
+        className="absolute opacity-0 pointer-events-none m-0"
+      /> */}
       
       {/* Subtle mist overlay */}
-      <div className="absolute inset-0 z-10 bg-gradient-to-b from-transparent to-black/40 pointer-events-none"></div>
+      {/* <div className="absolute inset-0 z-10 bg-gradient-to-b from-transparent to-black/40 pointer-events-none"></div> */}
 
       {/* Pentagram background effect - reduced animation complexity */}
       <AnimatePresence>
         {showPentagram && (
           <motion.div 
-            className="absolute inset-0 z-5 opacity-10 pointer-events-none" 
+            className="absolute inset-0 z-10 opacity-10 pointer-events-none" 
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.1 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 2 }}
+            transition={{ duration: 6.66 }}
           >
             <div className="w-full h-full flex items-center justify-center">
               <Image 
@@ -152,11 +153,12 @@ const Hero = () => {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image 
-          src={isMobile ? "https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpeg?t=1743411101" : "https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpg?t=1743411014"}
+          // src={isMobile ? "https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpeg?t=1743411101" : "https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpg?t=1743411014"}
+          src={"https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpg?t=1743411014"}
           alt="Dark gothic background" 
           fill
           priority={true}
-          className="object-cover"
+          className="object-cover m-0"
           sizes="100vw"
           style={{ width: '100%', height: '100%' }}
         />
@@ -189,7 +191,8 @@ const Hero = () => {
         ref={heroRef}
         className="relative z-10 h-full flex flex-col items-center justify-center px-4 text-center"
         initial={{ opacity: 0 }}
-        animate={flickerEffect ? 'flicker' : { opacity: 1 }}
+        // animate={flickerEffect ? 'flicker' : { opacity: 1 }}
+        animate={{ opacity: 1 }}
         transition={{ duration: 1.2, delay: 0.3 }}
         variants={flickerAnimationVariants}
       >

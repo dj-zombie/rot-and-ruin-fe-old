@@ -49,14 +49,14 @@ export default async function StoreSelector({ params }: Props) {
 
   return (
     <>
-      <header className="flex h-[92px] items-center bg-black/90 px-4 2xl:container sm:px-10 lg:gap-8 lg:px-12 2xl:mx-auto 2xl:px-0">
+      <header className="flex h-[92px] items-center bg-black/90 px-4 2xl:container sm:px-4 lg:gap-8 lg:px-12 2xl:mx-auto 2xl:px-0">
         {storeSettings && (
           <Link className="p-0" href="/">
             <StoreLogo data={storeSettings} />
           </Link>
         )}
       </header>
-      <div className="flex flex-col gap-2 px-4 lg:container sm:px-10 lg:mx-auto lg:max-w-[1000px] lg:px-12">
+      <div className="flex flex-col gap-2 px-4 lg:container sm:px-4 lg:mx-auto lg:max-w-[1000px] lg:px-12">
         <h1 className="text-3xl font-black lg:text-4xl">{t('heading')}</h1>
 
         <div className="grid grid-cols-1 gap-6 py-6 md:grid-cols-3 md:gap-11 lg:grid-cols-4 lg:gap-8">

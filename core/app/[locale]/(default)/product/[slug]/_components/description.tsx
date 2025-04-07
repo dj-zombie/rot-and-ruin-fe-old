@@ -21,8 +21,8 @@ export const Description = ({ product }: Props) => {
 
   return (
     <>
-      <h2 className="mb-4 text-xl font-bold md:text-2xl">{t('heading')}</h2>
-      <div dangerouslySetInnerHTML={{ __html: product.description }} />
+      {/* <h2 className="mb-4 text-xl font-bold md:text-3xl font-standard">{t('heading')}:</h2> */}
+      <div className="product-description" dangerouslySetInnerHTML={{ __html: product.description }} />
     </>
   );
 };

@@ -158,7 +158,7 @@ export const ProductForm = ({ data: product }: Props) => {
 
         <QuantityField />
 
-        <div className="mt-4 flex flex-col gap-4 @md:flex-row">
+        <div className="mt-4 flex flex-col gap-4 @md:flex-row animate-pulse-glow">
           <Submit data={product} />
 
           {/* NOT IMPLEMENTED YET */}

@@ -1,7 +1,7 @@
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata } from 'next';
-import { Inter, Rubik_Glitch } from 'next/font/google';
+import { Inter, Rubik_Glitch, New_Rocker, Jost } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { PropsWithChildren } from 'react';
@@ -25,6 +25,20 @@ const rubikGlitch = Rubik_Glitch({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-gothic',
+});
+
+const newRocker = New_Rocker({
+  weight: '400',
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-new-rocker',
+});
+
+const jost = Jost({
+  weight: '400',
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-jost',
 });
 
 const RootLayoutMetadataQuery = graphql(`
@@ -100,7 +114,7 @@ export default async function RootLayout({ params, children }: Props) {
   const messages = await getMessages();
 
   return (
-    <html className={`${inter.variable} ${rubikGlitch.variable} font-sans`} lang={locale}>
+    <html className={`${inter.variable} ${rubikGlitch.variable} ${newRocker.variable} ${jost.variable} font-sans`} lang={locale}>
       <body className="flex h-screen min-w-[375px] flex-col">
         <Notifications />
         <NextIntlClientProvider locale={locale} messages={messages}>

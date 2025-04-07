@@ -34,7 +34,7 @@ export default function SubscribeForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        <button type="submit">Subscribe</button>
+        <button className="ml-4" type="submit">Subscribe</button>
       </form>
       {status && <p>{status}</p>}
     </div>

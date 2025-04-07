@@ -16,6 +16,7 @@ import { Link } from '../link';
 import { Button } from '../ui/button';
 import { Dropdown } from '../ui/dropdown';
 import { Header as ComponentsHeader } from '../ui/header';
+import { type Locale } from '../ui/header/locale-switcher';
 
 import { logout } from './_actions/logout';
 import { CartLink } from './cart';
@@ -23,7 +24,7 @@ import { HeaderFragment } from './fragment';
 import { QuickSearch } from './quick-search';
 
 interface Props {
-  cart: ReactNode;
+  cart: ReactNode | null;
 }
 
 export const Header = async ({ cart }: Props) => {
@@ -86,9 +87,9 @@ export const Header = async ({ cart }: Props) => {
           </Link>
         )
       }
-      activeLocale={locale}
+      activeLocale={locale as unknown as Locale}
       cart={
-        <p role="status">
+        <div role="status" className="flex items-center justify-center">
           <Suspense
             fallback={
               <CartLink>
@@ -96,20 +97,19 @@ export const Header = async ({ cart }: Props) => {
               </CartLink>
             }
           >
-            {cart}
+            {cart ?? <CartLink><ShoppingCart aria-label={t('MiniCart.cart')} /></CartLink>}
           </Suspense>
-        </p>
+        </div>
       }
       links={links}
       locales={localeLanguageRegionMap}
-      logo={data.settings ? logoTransformer(data.settings) : undefined}
+      logo={data.settings ? logoTransformer(data.settings) : ''}
       search={<QuickSearch logo={data.settings ? logoTransformer(data.settings) : ''} />}
     />
   );
 };
 
 export const HeaderSkeleton = () => (
-  // <header className="flex min-h-[92px] animate-pulse items-center justify-between gap-1 overflow-y-visible bg-white px-4 2xl:container sm:px-10 lg:gap-8 lg:px-12 2xl:mx-auto 2xl:px-0">
   <header className="
     w-full fixed top-0 left-0 z-50 px-4 py-3 md:py-3 sm:py-4
     transition-all duration-300 border-b-[#8a0303]/20
@@ -120,21 +120,6 @@ export const HeaderSkeleton = () => (
       <div className="h-6 w-20 rounded bg-slate-200" />
       <div className="h-6 w-20 rounded bg-slate-200" />
       <div className="h-6 w-20 rounded bg-slate-200" />
-      <div className="h-6 w-20 rounded bg-slate-200" />
-    </div>
-    {/* <div className="flex items-center gap-2 lg:gap-4"> */}
-    <div className="flex items-center">
-      <div className="h-8 w-8 rounded-full bg-slate-200" />
-
-      {/* <div className="flex gap-2 lg:gap-4"> */}
-      <div className="flex items-center">
-        <div className="h-8 w-8 rounded-full bg-slate-200" />
-        <div className="h-8 w-8 rounded-full bg-slate-200" />
-      </div>
-
-      <div className="h-8 w-20 rounded bg-slate-200" />
-
-      <div className="h-8 w-8 rounded bg-slate-200 lg:hidden" />
     </div>
   </header>
 );

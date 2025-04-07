@@ -63,24 +63,24 @@ export default async function Home({ params }: Props) {
   const newestProducts = removeEdgesAndNodes(data.site.newestProducts);
 
   return (
-    <div className="-mt-20">
+    <div className="">
       <Suspense fallback={<div className="h-screen w-full bg-black"></div>}>
         <Hero />
       </Suspense>
 
 
-      <div className="mt-2 md:mt-4 mx-auto max-w-7xl container text-center">
+      <div className="mt-2 md:mt-4 mx-auto max-w-lg lg:max-w-7xl container text-center">
         <SubscribeForm />
       </div>
       
-      <div className="mt-2 md:mt-4 mx-auto max-w-7xl container bg-black p-2">
+      {/* <div className="mx-auto max-w-lg lg:max-w-7xl container bg-black p-2">
         <Slideshow />
-      </div>
+      </div> */}
 
-      <div className="my-10">
+      <div className="mx-2 md:mx-8 my-10">
         <ProductCardCarousel
           products={featuredProducts}
-          showCart={false}
+          showCart={true}
           showCompare={false}
           title={t('Carousel.featuredProducts')}
         />
@@ -94,14 +94,14 @@ export default async function Home({ params }: Props) {
 
       <section className="py-8 px-4 max-w-6xl mx-auto">
         <div className="mb-8">
-          <h2 className="text-2xl sm:text-3xl gothic-title sinister-text">Limited Edition</h2>
+          <h2 className="text-3xl sm:text-3xl gothic-title sinister-text">Limited Edition</h2>
           <p className="text-gray-400">Exclusive designs that disappear into the shadows</p>
         </div>
 
         <div className="bg-black/40 border border-[#8a0303]/20 p-4 sm:p-8 rounded-sm">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div>
-              <h3 className="gothic-title text-xl sm:text-2xl mb-3">The Crimson Collection</h3>
+              <h3 className="gothic-title text-2xl sm:text-2xl mb-3">The Crimson Collection</h3>
               <p className="text-gray-300 mb-6">A haunting series of dark elegance and gothic sophistication. Each piece tells a story of the shadows.</p>
               <ul className="mb-6 space-y-2 text-sm">
                 <li className="flex items-center gap-2">
@@ -138,8 +138,8 @@ export default async function Home({ params }: Props) {
       {/* About Section */}
       <section className="py-16 px-4 max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-          <div className="order-2 md:order-1">
-            <h2 className="gothic-title text-2xl sm:text-3xl mb-4 sinister-text">Our Dark Vision</h2>
+          <div className="order-1">
+            <h2 className="gothic-title text-3xl sm:text-3xl mb-4 sinister-text">Our Dark Vision</h2>
             <p className="text-gray-300 mb-4">
               Rot and Ruin was born from the shadows, crafting apparel that embodies the essence of gothic horror and dark aesthetics.
             </p>
@@ -150,7 +150,7 @@ export default async function Home({ params }: Props) {
               Read Our Story
             </Link>
           </div>
-          <div className="order-1 md:order-2 relative aspect-square">
+          <div className="order-2 relative aspect-square">
             <Image
               src={ProductImg2}
               alt="About Rot and Ruin"
@@ -162,7 +162,7 @@ export default async function Home({ params }: Props) {
           </div>
         </div>
       </section>
-      <div className="mt-2 md:mt-4 mx-auto max-w-6xl container text-center">
+      <div className="mt-2 md:mt-4 mx-auto max-w-6xl container text-center mb-4">
         <CustomDesignRequest isOpen={true} />
       </div>
 

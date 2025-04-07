@@ -95,21 +95,31 @@ export default async function Product(props: Props) {
   }
 
   const category = removeEdgesAndNodes(product.categories).at(0);
+  console.log(product);
 
   return (
     <>
       {category && <Breadcrumbs category={category} />}
 
-      <div className="mb-12 mt-4 lg:grid lg:grid-cols-2 lg:gap-8">
-        <Gallery product={product} />
-        <Details product={product} />
-        <div className="lg:col-span-2">
+      <div className="mb-12 mt-20 grid lg:grid lg:grid-cols-2 lg:gap-4 px-4 md:px-10">
+        {/* <div className="order-last sm:order-first"> */}
+        <div className="">
+          <Gallery product={product} />
+        </div>
+        <div className="">
+          {product.brand && (
+            <p className="mb-2 font-semibold uppercase text-gray-500">Design by {product.brand.name}</p>
+          )}
+          <h1 className="mb-4 text-4xl gothic-title lg:text-5xl animate-flicker product-title">{product.name}</h1>
           <Description product={product} />
+          <Details product={product} />
+        </div>
+        {/* <div className="lg:col-span-2">
           <Warranty product={product} />
           <Suspense fallback={t('loading')}>
             <Reviews productId={product.entityId} />
           </Suspense>
-        </div>
+        </div> */}
       </div>
 
       <Suspense fallback={t('loading')}>

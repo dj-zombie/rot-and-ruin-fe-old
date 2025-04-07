@@ -101,7 +101,7 @@ const CustomDesignRequest = ({ isOpen, onClose, productName = 'apparel', images 
 
   return (
     <div className="bg-black/20 border border-gray-800 rounded-lg p-6 mt-8">
-      <h2 className="text-2xl gothic-title sinister-text mb-4">Request Custom Design</h2>
+      <h2 className="text-3xl gothic-title sinister-text mb-4">Request Custom Design</h2>
       <p className="text-gray-300 mb-6">
         Want something unique? We offer custom designed {productName} tailored to your specifications.
         Fill out the form below with your requirements and we'll get back to you with pricing and timeline.

@@ -1,7 +1,8 @@
 'use client';
 
 import { useLocale } from 'next-intl';
-import { ComponentPropsWithRef, ComponentRef, forwardRef, useReducer } from 'react';
+import { ComponentPropsWithRef, ComponentRef, forwardRef, useEffect, useReducer } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 import { cn } from '~/lib/utils';
 
@@ -15,6 +16,48 @@ interface PrefetchOptions {
 }
 
 type Props = NextLinkProps & PrefetchOptions;
+
+function LinkContent({ children }: { children: React.ReactNode }) {
+  return (
+    <AnimatePresence mode="wait">
+      <motion.span
+        initial={{ scale: 1 }}
+        whileHover={{
+          scale: 1.02,
+          color: '#8a0303',
+        }}
+        whileTap={{
+          scale: 0.98,
+        }}
+        transition={{
+          type: 'spring',
+          stiffness: 400,
+          damping: 17,
+        }}
+      >
+        {children}
+      </motion.span>
+    </AnimatePresence>
+  );
+}
+
+function LinkBackground() {
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div
+        className="absolute inset-0 bg-red-500/10"
+        initial={{ scale: 0 }}
+        animate={{ scale: 0 }}
+        whileHover={{ scale: 1 }}
+        transition={{
+          type: 'spring',
+          stiffness: 400,
+          damping: 17,
+        }}
+      />
+    </AnimatePresence>
+  );
+}
 
 /**
  * This custom `Link` is based on  Next-Intl's `Link` component
@@ -32,36 +75,27 @@ export const Link = forwardRef<ComponentRef<'a'>, Props>(
     ref,
   ) => {
     const router = useRouter();
-    const [prefetched, setPrefetched] = useReducer(() => true, false);
+    if (!router) {
+      throw new Error('Failed to initialize router');
+    }
+    const [prefetched, setPrefetched] = useReducer((state: boolean) => !state, false);
     const computedPrefetch = computePrefetchProp({ prefetch, prefetchKind });
     const defaultLocale = useLocale();
     const finalLocale = locale || defaultLocale;
 
     const triggerPrefetch = () => {
-      if (prefetched) {
-        return;
-      }
-
-      if (typeof href === 'string') {
-        // PrefetchKind enum is not exported
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-expect-error
-        router.prefetch(href, { kind: prefetchKind });
-      } else {
-        // PrefetchKind enum is not exported
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-expect-error
-        router.prefetch(href.href, { kind: prefetchKind });
-      }
-
-      setPrefetched();
+      if (prefetched) return;
+      setPrefetched(true);
     };
 
     return (
       <NavLink
+        {...rest}
         className={cn(
-          'hover:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20',
-          className,
+          'relative group inline-flex items-center justify-center overflow-hidden transition-all duration-300',
+          'hover:text-red-500 hover:shadow-lg hover:shadow-red-500/10',
+          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/50',
+          className
         )}
         href={href}
         locale={finalLocale}
@@ -69,25 +103,18 @@ export const Link = forwardRef<ComponentRef<'a'>, Props>(
         onTouchStart={prefetch === 'hover' ? triggerPrefetch : undefined}
         prefetch={computedPrefetch}
         ref={ref}
-        {...rest}
       >
-        {children}
+        <LinkContent>{children}</LinkContent>
+        <LinkBackground />
       </NavLink>
     );
   },
 );
 
-function computePrefetchProp({
-  prefetch,
-  prefetchKind,
-}: Required<PrefetchOptions>): boolean | undefined {
-  if (prefetch !== 'viewport') {
-    return false;
-  }
+Link.displayName = 'Link';
 
-  if (prefetchKind === 'auto') {
-    return undefined;
-  }
-
-  return true;
+function computePrefetchProp({ prefetch, prefetchKind }: PrefetchOptions) {
+  if (prefetch === 'none') return false;
+  if (prefetch === 'viewport') return true;
+  return prefetchKind === 'auto';
 }

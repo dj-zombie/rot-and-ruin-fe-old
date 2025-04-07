@@ -36,7 +36,7 @@ const Pagination = ({ className, endCursor, hasPreviousPage, hasNextPage, startC
   }
 
   return (
-    <nav aria-label={t('pagination')} className={cn('my-6 text-center text-primary', className)}>
+    <nav aria-label={t('pagination')} className={cn('my-6 text-center text-primary flex justify-center', className)}>
       {hasPreviousPage ? (
         <CustomLink className="inline-block" href={`${pathname}?${beforeSearchParams.toString()}`}>
           <span className="sr-only">{t('previous')}</span>

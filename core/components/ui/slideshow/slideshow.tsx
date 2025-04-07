@@ -99,19 +99,19 @@ const Slideshow = ({ className, interval = 15_000, slides }: Props) => {
     <section
       aria-label={t('slideshow')}
       aria-roledescription="carousel"
-      className={cn('relative -mx-6 overflow-hidden sm:-mx-10 md:-mx-12 lg:mx-0', className)}
+      className={cn('relative overflow-hidden h-full', className)}
       onBlur={() => setIsHoverPaused(false)}
       onFocus={() => setIsHoverPaused(true)}
       onMouseEnter={() => setIsHoverPaused(true)}
       onMouseLeave={() => setIsHoverPaused(false)}
     >
       <div ref={emblaRef}>
-        <ul className="flex" id="slideshow-slides">
+        <ul className="flex h-full" id="slideshow-slides">
           {slides.map((slide, index) => (
             <li
               aria-label={t('slideNo', { n: index + 1, total: slides.length })}
               aria-roledescription={t('slide')}
-              className="min-w-0 shrink-0 grow-0 basis-full"
+              className="min-w-0 shrink-0 grow-0 basis-full h-full"
               inert={index === activeSlide - 1 ? undefined : true}
               key={index}
             >
@@ -120,18 +120,18 @@ const Slideshow = ({ className, interval = 15_000, slides }: Props) => {
                   <Image
                     alt={slide.image.altText}
                     blurDataURL={slide.image.blurDataUrl}
-                    className="absolute -z-10 object-cover"
+                    className="absolute -z-10 object-cover max-h-[400px]"
                     fill
                     placeholder="blur"
                     priority={index === 0}
-                    sizes="(max-width: 1536px) 100vw, 1536px"
+                    // sizes="(max-width: 1536px) 100vw, 1536px"
                     src={slide.image.src}
                   />
                 )}
                 <div
                   className={cn(
-                    'flex flex-col gap-y-16 px-20 pb-48 pt-36 bg-black/50',
-                    // 'flex flex-col gap-y-16 px-20 pb-50 pt-36 bg-black/50',
+                    // 'flex flex-col gap-y-6 lg:gap-y-16 px-4 lg:px-20 lg:pb-48 py-8 lg:py-16 lg:pt-36 bg-black/50 border min-h-[400px]',
+                    'flex flex-col gap-y-16 px-20 pb-50 pt-36 bg-black/50',
                     !slide.image && 'bg-black/50',
                   )}
                 >
@@ -148,7 +148,7 @@ const Slideshow = ({ className, interval = 15_000, slides }: Props) => {
           ))}
         </ul>
       </div>
-      <div className="absolute bottom-12 start-12 flex items-center gap-4">
+      <div className="absolute bottom-4 end-4 flex items-center gap-4">
         <button
           aria-label={isPaused ? t('play') : t('pause')}
           className="inline-flex h-12 w-12 items-center justify-center focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20"

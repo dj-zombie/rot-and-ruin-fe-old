@@ -66,8 +66,8 @@ export default async function Brand(props: Props) {
 
   return (
     <div className="group">
-      <div className="md:mb-8 lg:flex lg:flex-row lg:items-center lg:justify-between">
-        <h1 className="mb-4 text-4xl gothic-title lg:mb-0 lg:text-5xl">{brand.name}</h1>
+      <div className="lg:flex lg:flex-row lg:items-center lg:justify-between pt-20">
+        <h1 className="text-4xl gothic-title lg:mb-0 lg:text-5xl pl-4">{brand.name}</h1>
 
         <div className="flex flex-col items-center gap-3 whitespace-nowrap md:flex-row">
           <MobileSideNav>
@@ -77,11 +77,11 @@ export default async function Brand(props: Props) {
               pageType="brand"
             />
           </MobileSideNav>
-          <div className="flex w-full flex-col items-start gap-4 md:flex-row md:items-center md:justify-end md:gap-6">
+          <div className="flex w-full flex-col items-start gap-4 md:flex-row md:items-center md:justify-end md:gap-6 px-4 my-4">
             <SortBy />
-            <div className="order-3 py-4 text-base font-semibold md:order-2 md:py-0">
+            {/* <div className="order-3 py-4 text-base font-semibold md:order-2 md:py-0">
               {t('sortBy', { items: productsCollection.collectionInfo?.totalItems ?? 0 })}
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
@@ -102,7 +102,7 @@ export default async function Brand(props: Props) {
             {t('products')}
           </h2>
 
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-4 mx-4">
             {products.map((product, index) => (
               <ProductCard
                 imagePriority={index <= 3}

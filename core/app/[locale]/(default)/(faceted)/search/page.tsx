@@ -53,8 +53,8 @@ export default async function Search(props: Props) {
 
   return (
     <div className="group">
-      <div className="md:mb-8 lg:flex lg:flex-row lg:items-center lg:justify-between">
-        <h1 className="mb-3 text-base">
+      <div className="lg:flex lg:flex-row lg:items-center lg:justify-between">
+        <h1 className="text-base">
           {t('searchResults')} <br />
           <b className="text-2xl font-bold lg:text-3xl">"{searchTerm}"</b>
         </h1>
@@ -67,11 +67,11 @@ export default async function Search(props: Props) {
               pageType="search"
             />
           </MobileSideNav>
-          <div className="flex w-full flex-col items-start gap-4 md:flex-row md:items-center md:justify-end md:gap-6">
+          <div className="flex w-full flex-col items-end gap-4 md:flex-row md:items-center md:justify-end md:gap-6 px-4 my-4">
             <SortBy />
-            <div className="order-3 py-4 text-base font-semibold md:order-2 md:py-0">
+            {/* <div className="order-3 py-4 text-base font-semibold md:order-2 md:py-0">
               {t('sortBy', { items: productsCollection.collectionInfo?.totalItems ?? 0 })}
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
@@ -91,7 +91,7 @@ export default async function Search(props: Props) {
             {t('products')}
           </h2>
 
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-4">
             {products.map((product, index) => (
               <ProductCard
                 imagePriority={index <= 3}
