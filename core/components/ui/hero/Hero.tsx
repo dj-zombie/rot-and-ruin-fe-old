@@ -197,7 +197,7 @@ const Hero = () => {
         variants={flickerAnimationVariants}
       >
         <Image
-          src="https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/rotandruin.png"
+          src="https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/rot-and-ruin.png?t=1744080875"
           alt="Rot and Ruin logo"
           width={600}
           height={600}
