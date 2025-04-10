@@ -110,7 +110,7 @@ export default async function Product(props: Props) {
           {product.brand && (
             <p className="mb-2 font-semibold uppercase text-gray-500">Design by {product.brand.name}</p>
           )}
-          <h1 className="mb-4 text-4xl gothic-title lg:text-5xl animate-flicker product-title">{product.name}</h1>
+          <h1 className="mb-4 text-4xl gothic-title lg:text-5xl product-title">{product.name}</h1>
           <Description product={product} />
           <Details product={product} />
         </div>
