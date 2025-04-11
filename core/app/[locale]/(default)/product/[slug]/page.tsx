@@ -15,6 +15,8 @@ import { Reviews } from './_components/reviews';
 import { Warranty } from './_components/warranty';
 import { getProduct } from './page-data';
 import { CustomDesignRequest } from '~/components/ui/custom-request';
+import { ProductShare } from '~/components/product-share';
+
 
 interface Props {
   params: Promise<{ slug: string; locale: string }>;
@@ -113,6 +115,7 @@ export default async function Product(props: Props) {
           <h1 className="mb-4 text-4xl gothic-title lg:text-5xl product-title">{product.name}</h1>
           <Description product={product} />
           <Details product={product} />
+          <ProductShare productUrl={`https://rotandruin.com/product/${slug}`} title={product.name} />
         </div>
         {/* <div className="lg:col-span-2">
           <Warranty product={product} />
