@@ -107,7 +107,8 @@ const Carousel = ({ className, title, pageSize = 4, products, ...props }: Props)
       role="region"
       {...props}
     >
-      <div className="flex items-center justify-between">
+      {/* <div className="flex items-center justify-between"> */}
+      <div className="flex items-center justify-between flex-col">
         <h2 className="text-2xl sm:text-3xl gothic-title sinister-text" id={titleId}>
           {title}
         </h2>

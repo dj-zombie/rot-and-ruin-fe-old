@@ -5,7 +5,8 @@ import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import { Image } from '~/components/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import pentagram from './pentagram.svg';
+// import pentagram from './pentagram.svg';
+import pentagram from './Baphosimb.svg';
 // import { Suspense } from 'react';
 
 // Performance optimization: Move static variables outside component
@@ -132,7 +133,7 @@ const Hero = () => {
           <motion.div 
             className="absolute inset-0 z-10 opacity-10 pointer-events-none" 
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            animate={{ opacity: 0.3 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 6.66 }}
           >
@@ -140,9 +141,9 @@ const Hero = () => {
               <Image 
                 src={pentagram} 
                 alt="" 
-                width={800} 
-                height={800} 
-                style={{ width: '100%', maxWidth: '48rem', height: 'auto' }}
+                width={1200} 
+                height={1200} 
+                style={{ width: '100%', maxWidth: '66.6rem', height: 'auto' }}
                 className="animate-rotate-slow"
                 loading="lazy"
               />
@@ -204,13 +205,13 @@ const Hero = () => {
           priority={true}
           quality={90}
           loading="eager"
-          className="object-contain"
+          className="object-contain animate-float-delayed"
         />
         {/* <h1 className="gothic-title text-4xl md:text-6xl mb-4 sinister-text">
           ROT AND RUIN
         </h1> */}
         <motion.p 
-          className="mb-8 text-gray-300 max-w-md ghost-text"
+          className="mb-4 md:mb-8 text-gray-300 max-w-md text-xl md:text-2xl ghost-text"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.6 }}
@@ -232,13 +233,6 @@ const Hero = () => {
         </motion.div>
       </motion.div>
 
-      {/* Blood drip effects */}
-      <div className="absolute top-0 left-1/3 w-0.5 h-0 overflow-hidden">
-        <div className="w-full bg-[#8a0303] animate-blood-drip"></div>
-      </div>
-      <div className="absolute top-0 right-1/4 w-0.5 h-0 overflow-hidden">
-        <div className="w-full bg-[#8a0303] animate-blood-drip-delayed"></div>
-      </div>
 
       {/* Animated arrow indicator */}
       <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10">

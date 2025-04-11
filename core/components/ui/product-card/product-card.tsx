@@ -82,7 +82,7 @@ const ProductCard = ({
     </div>
     <div className={cn('flex flex-1 flex-col gap-1', Boolean(addToCart) && 'justify-end')}>
       {/* {subtitle ? <p className="text-base text-gray-500 text-center">{subtitle}</p> : null} */}
-      <h3 className="gothic-title text-base! lg:text-xl! text-center">
+      <h3 className="font-secondary text-base! lg:text-xl! text-white text-center">
         <Link
           className="focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-primary/20 focus-visible:ring-0 hover:no-underline"
           href={href}
