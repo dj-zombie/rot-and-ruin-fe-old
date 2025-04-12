@@ -17,17 +17,21 @@
     /* Theme variables */
     --color-background: var(--background);
     --color-foreground: var(--foreground);
-    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+    --font-sans:
+      system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+      'Open Sans', 'Helvetica Neue', sans-serif;
+    --font-mono:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+      monospace;
   }
 
-  input[type="text"]:focus-visible {
+  input[type='text']:focus-visible {
     outline: none;
     box-shadow: none;
     --tw-ring-color: transparent;
   }
 
-  input[type="text"]:focus-visible:ring-4 {
+  input[type='text']:focus-visible:ring-4 {
     --tw-ring-color: transparent;
   }
 }
@@ -35,7 +39,7 @@
 .glitch-font {
   font-family: var(--font-gothic);
   text-shadow: var(--text-shadow);
-  letter-spacing: 0.1em;  
+  letter-spacing: 0.1em;
 }
 
 body {
@@ -64,9 +68,15 @@ body {
 
 /* Pulse animation for wishlist counter */
 @keyframes pulse-short {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.2); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .animate-pulse-short {
@@ -139,63 +149,146 @@ body {
 
 /* Blood drip animations */
 @keyframes blood-drip {
-  0% { height: 0; opacity: 0; }
-  20% { opacity: 0.7; }
-  100% { height: 100px; opacity: 0.5; }
+  0% {
+    height: 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    height: 100px;
+    opacity: 0.5;
+  }
 }
 
 /* Floating animation for blood drops */
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
 }
 
 @keyframes float-delayed {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 /* Pentagram rotation */
 @keyframes rotate-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Flickering light effect */
 @keyframes flicker {
-  0%, 100% { opacity: 1; text-shadow: 0 0 2px rgba(255, 255, 255, 0.3), 0 0 10px rgba(200, 0, 0, 0.6); }
-  10% { opacity: 0.8; }
-  25% { opacity: 0.3; text-shadow: 0 0 4px rgba(255, 255, 255, 0.1), 0 0 20px rgba(200, 0, 0, 0.8); }
-  30% { opacity: 0.8; }
-  50% { opacity: 0.6; text-shadow: 0 0 2px rgba(255, 255, 255, 0.2), 0 0 5px rgba(200, 0, 0, 0.4); }
-  60% { opacity: 0.9; }
-  70% { opacity: 0.3; text-shadow: 0 0 3px rgba(255, 255, 255, 0.1), 0 0 15px rgba(200, 0, 0, 0.7); }
-  75% { opacity: 0.7; }
-  80% { opacity: 0.4; }
-  90% { opacity: 0.9; }
+  0%,
+  100% {
+    opacity: 1;
+    text-shadow:
+      0 0 2px rgba(255, 255, 255, 0.3),
+      0 0 10px rgba(200, 0, 0, 0.6);
+  }
+  10% {
+    opacity: 0.8;
+  }
+  25% {
+    opacity: 0.3;
+    text-shadow:
+      0 0 4px rgba(255, 255, 255, 0.1),
+      0 0 20px rgba(200, 0, 0, 0.8);
+  }
+  30% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.6;
+    text-shadow:
+      0 0 2px rgba(255, 255, 255, 0.2),
+      0 0 5px rgba(200, 0, 0, 0.4);
+  }
+  60% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.3;
+    text-shadow:
+      0 0 3px rgba(255, 255, 255, 0.1),
+      0 0 15px rgba(200, 0, 0, 0.7);
+  }
+  75% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  90% {
+    opacity: 0.9;
+  }
 }
 
 /* Pulsating glow effect */
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 5px 1px rgba(200, 0, 0, 0.5); }
-  50% { box-shadow: 0 0 20px 3px rgba(200, 0, 0, 0.7); }
+  0%,
+  100% {
+    box-shadow: 0 0 5px 1px rgba(200, 0, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px 3px rgba(200, 0, 0, 0.7);
+  }
 }
 
 @keyframes blood-drip-delayed {
-  0%, 30% { height: 0; opacity: 0; }
-  50% { opacity: 0.7; }
-  100% { height: 80px; opacity: 0.5; }
+  0%,
+  30% {
+    height: 0;
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    height: 80px;
+    opacity: 0.5;
+  }
 }
 
 /* Ghost text effect */
 @keyframes ghost-pulse {
-  0%, 100% { text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(255, 255, 255, 0.3); }
-  50% { text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 25px rgba(255, 255, 255, 0.5); }
+  0%,
+  100% {
+    text-shadow:
+      0 0 10px rgba(255, 255, 255, 0.5),
+      0 0 20px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    text-shadow:
+      0 0 15px rgba(255, 255, 255, 0.8),
+      0 0 25px rgba(255, 255, 255, 0.5);
+  }
 }
 
 @keyframes slow-pulsate {
-  0%, 100% { opacity: 0.7; }
-  50% { opacity: 0.3; }
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 0.3;
+  }
 }
 
 .animate-blood-drip {
@@ -252,7 +345,9 @@ body {
 }
 
 .glowing-btn:hover {
-  box-shadow: 0 0 10px rgba(138, 3, 3, 0.7), 0 0 20px rgba(138, 3, 3, 0.4);
+  box-shadow:
+    0 0 10px rgba(138, 3, 3, 0.7),
+    0 0 20px rgba(138, 3, 3, 0.4);
 }
 
 /* Navigation menu animations - simplified */
@@ -275,17 +370,23 @@ body {
 
 .product-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(138, 3, 3, 0.5);
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.6),
+    0 0 15px rgba(138, 3, 3, 0.5);
 }
 
 /* Additional horror theme styling */
 .horror-shadow {
-  text-shadow: 0 0 8px rgba(0, 0, 0, 0.8), 0 0 12px rgba(200, 0, 0, 0.6);
+  text-shadow:
+    0 0 8px rgba(0, 0, 0, 0.8),
+    0 0 12px rgba(200, 0, 0, 0.6);
 }
 
 .ghost-text {
   color: rgba(255, 255, 255, 0.8);
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3), 0 0 20px rgba(255, 255, 255, 0.2);
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.3),
+    0 0 20px rgba(255, 255, 255, 0.2);
   animation: ghost-pulse 4s ease-in-out infinite;
   font-style: italic;
 }
@@ -337,20 +438,20 @@ body {
   }
 }
 
-input[type="text"],
-input[type="email"],
-input[type="password"] {
+input[type='text'],
+input[type='email'],
+input[type='password'] {
   background: #000;
   color: #fff;
 }
 
-input[type="text"]:focus-visible {
+input[type='text']:focus-visible {
   outline: none;
   box-shadow: none;
   --tw-ring-color: transparent;
 }
 
-input[type="text"]:focus-visible:ring-4 {
+input[type='text']:focus-visible:ring-4 {
   --tw-ring-color: transparent;
 }
 
@@ -366,7 +467,8 @@ input:-internal-autofill-selected {
 }
 
 /* styles/glow.css */
-.form-container input, .form-container button {
+.form-container input,
+.form-container button {
   border: 2px solid #ff003c;
   padding: 10px;
   border-radius: 5px;
@@ -374,13 +476,21 @@ input:-internal-autofill-selected {
   color: #fff;
 }
 
-.form-container input:focus, .form-container button:hover {
+.form-container input:focus,
+.form-container button:hover {
   outline: none;
-  box-shadow: 0 0 10px #ff003c, 0 0 20px #ff003c;
+  box-shadow:
+    0 0 10px #ff003c,
+    0 0 20px #ff003c;
 }
 
 /* Basic HTML Tag Styling */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   /* margin: 1.5rem 0; */
   /* font-weight: 700; */
   font-weight: normal !important;
@@ -389,12 +499,24 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-gothic);
 }
 
-h1 { font-size: 2.5rem; }
-h2 { font-size: 2rem; }
-h3 { font-size: 1.75rem; }
-h4 { font-size: 1.5rem; }
-h5 { font-size: 1.25rem; }
-h6 { font-size: 1rem; }
+h1 {
+  font-size: 2.5rem;
+}
+h2 {
+  font-size: 2rem;
+}
+h3 {
+  font-size: 1.75rem;
+}
+h4 {
+  font-size: 1.5rem;
+}
+h5 {
+  font-size: 1.25rem;
+}
+h6 {
+  font-size: 1rem;
+}
 
 p {
   /* margin: 1rem 0; */
@@ -461,7 +583,8 @@ table {
   border-collapse: collapse;
 }
 
-th, td {
+th,
+td {
   padding: 0.75rem;
   border: 1px solid var(--primary);
   text-align: left;
@@ -474,15 +597,27 @@ th {
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
-  h1 { font-size: 2rem; }
-  h2 { font-size: 1.75rem; }
-  h3 { font-size: 1.5rem; }
-  h4 { font-size: 1.25rem; }
-  h5 { font-size: 1.1rem; }
-  h6 { font-size: 0.9rem; }
+  h1 {
+    font-size: 2rem;
+  }
+  h2 {
+    font-size: 1.75rem;
+  }
+  h3 {
+    font-size: 1.5rem;
+  }
+  h4 {
+    font-size: 1.25rem;
+  }
+  h5 {
+    font-size: 1.1rem;
+  }
+  h6 {
+    font-size: 0.9rem;
+  }
 }
 
-p[role="status"] {
+p[role='status'] {
   margin: 0 !important;
 }
 
@@ -490,7 +625,6 @@ p[role="status"] {
 .blog-post p {
   margin: 1rem 0;
 }
-
 
 .product-description ul,
 .product-description ol {
@@ -504,7 +638,7 @@ p[role="status"] {
   margin: 0.5rem 0;
 }
 
-.product-description i, 
+.product-description i,
 .product-description em {
   color: rgb(239 68 68 / 1);
   font-style: italic;
@@ -541,4 +675,31 @@ p[role="status"] {
 
 .product-title {
   letter-spacing: 5px;
+}
+
+/* For dialog */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 200ms ease-out;
 }

@@ -23,18 +23,25 @@ export default function SubscribeForm() {
   };
 
   return (
-    <div className="form-container">
-      <h2 className="text-3xl text-center text-red-600 gothic-title">Join the Horde</h2>
-      <p className="text-gray-400">Get exclusive access to new arrivals and limited editions and up to 20% on your first order*</p>
-      <small className="text-gray-200 text-sm">*Some items may not be eligible for discounts</small>
-      <form onSubmit={handleSubmit}>
+    <div className="form-container flex flex-col">
+      <h2 className="gothic-title my-4 text-center text-3xl text-red-600">Join the Horde</h2>
+      <p className="text-gray-400">
+        Get exclusive access to new arrivals and limited editions and up to 20% on your first order*
+      </p>
+      <small className="mt-2 text-sm text-indigo-400">
+        *Some items may not be eligible for discounts
+      </small>
+      <form className="mt-8 flex" onSubmit={handleSubmit}>
         <input
+          className="flex-1"
           type="email"
           placeholder="you@ruinmail.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        <button className="ml-4" type="submit">Subscribe</button>
+        <button className="glowing-btn ml-41" type="submit">
+          Subscribe
+        </button>
       </form>
       {status && <p>{status}</p>}
     </div>

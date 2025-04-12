@@ -9,13 +9,14 @@ import { ProductCardCarousel } from '~/components/product-card-carousel';
 import { ProductCardCarouselFragment } from '~/components/product-card-carousel/fragment';
 import { Slideshow } from '~/components/slideshow';
 import Hero from '~/components/ui/hero/Hero';
-import ProductImg1 from './product-1.png'
-import ProductImg2 from './product-2.png'
+import ProductImg1 from './product-1.png';
+import ProductImg2 from './product-2.png';
 import { Suspense } from 'react';
 import { Image } from '~/components/image';
 import Link from 'next/link';
 import SubscribeForm from '~/components/subscribe-form';
 import { CustomDesignRequest } from '~/components/ui/custom-request';
+import { SubscribeDialog } from '~/components/subscribe-dialog';
 
 const HomePageQuery = graphql(
   `
@@ -64,16 +65,17 @@ export default async function Home({ params }: Props) {
 
   return (
     <div className="">
-      <Suspense fallback={<div className="h-screen w-full bg-black mt-4"></div>}>
+      <Suspense fallback={<div className="mt-4 h-screen w-full bg-black"></div>}>
         <Hero />
       </Suspense>
 
-      
+      {/* <SubscribeDialog /> */}
+
       {/* <div className="mx-auto max-w-lg lg:max-w-7xl container bg-black p-2">
         <Slideshow />
       </div> */}
 
-      <div className="mx-2 md:mx-8 my-10">
+      <div className="mx-2 my-10 md:mx-8">
         <ProductCardCarousel
           products={featuredProducts}
           showCart={true}
@@ -88,14 +90,13 @@ export default async function Home({ params }: Props) {
         />
       </div>
 
-      <div className="mt-2 md:mt-4 mx-auto max-w-lg lg:max-w-7xl container text-center">
+      <div className="container mx-auto mt-2 max-w-lg text-center md:mt-4 lg:max-w-7xl">
         <SubscribeForm />
       </div>
 
-      <div className="mt-2 md:mt-4 mx-auto max-w-6xl container text-center mb-4">
+      <div className="container mx-auto mb-4 mt-2 max-w-6xl text-center md:mt-4">
         <CustomDesignRequest isOpen={true} />
       </div>
-
     </div>
   );
 }
