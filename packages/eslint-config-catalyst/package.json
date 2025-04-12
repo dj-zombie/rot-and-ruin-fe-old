@@ -10,9 +10,9 @@
   ],
   "dependencies": {
     "@bigcommerce/eslint-config": "^2.10.0",
-    "@next/eslint-plugin-next": "^15.1.0",
-    "eslint-config-prettier": "^9.1.0",
-    "eslint-plugin-check-file": "^2.8.0",
+    "@next/eslint-plugin-next": "^15.3.0",
+    "eslint-config-prettier": "^10.1.2",
+    "eslint-plugin-check-file": "^3.1.0",
     "eslint-plugin-prettier": "^5.2.1"
   },
   "peerDependencies": {
