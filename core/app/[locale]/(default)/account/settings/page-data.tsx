@@ -160,7 +160,7 @@ export interface CustomerAddressesArgs {
 }
 
 export const getCustomerAddresses = cache(
-  async ({ before = '', after = '', limit = 9 }: CustomerAddressesArgs) => {
+  async ({ before = '', after = '', limit = 18 }: CustomerAddressesArgs) => {
     const customerAccessToken = await getSessionCustomerAccessToken();
     const paginationArgs = before ? { last: limit, before } : { first: limit, after };
 

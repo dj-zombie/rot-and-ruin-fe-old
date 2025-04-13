@@ -51,7 +51,7 @@ interface Pagination {
 }
 
 export const getBlogPosts = cache(
-  async ({ tagId, limit = 9, before, after }: BlogPostsFiltersInput & Pagination) => {
+  async ({ tagId, limit = 18, before, after }: BlogPostsFiltersInput & Pagination) => {
     const filterArgs = tagId ? { filters: { tags: [tagId] } } : {};
     const paginationArgs = before ? { last: limit, before } : { first: limit, after };
 

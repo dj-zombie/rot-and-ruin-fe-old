@@ -25,23 +25,23 @@ const Gallery = ({ className, images, defaultImageIndex = 0 }: Props) => {
 
   return (
     <div aria-live="polite" className={className}>
-      <figure className="relative aspect-shirt h-full w-full">
+      <figure className="aspect-shirt relative h-full w-full">
         {selectedImage ? (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
-            className="relative w-full h-full"
+            className="relative h-full w-full"
           >
-            <motion.div 
+            <motion.div
               initial={{ scale: 0.95 }}
               animate={{ scale: 1 }}
               transition={{ duration: 0.3 }}
-              className="relative w-full h-full"
+              className="relative h-full w-full"
             >
               <Image
                 alt={selectedImage.altText}
-                className="h-full w-full object-contain"
+                className="h-full w-full object-cover"
                 fill
                 priority={true}
                 sizes="(min-width: 1024px) 50vw, 100vw"
@@ -56,7 +56,7 @@ const Gallery = ({ className, images, defaultImageIndex = 0 }: Props) => {
         )}
 
         {images.length > 1 && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
@@ -66,7 +66,7 @@ const Gallery = ({ className, images, defaultImageIndex = 0 }: Props) => {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
               aria-label={t('previous')}
-              className="focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20"
+              className="focus-visible:ring-primary/20 focus-visible:outline-none focus-visible:ring-4"
               onClick={() =>
                 setSelectedImageIndex((prev) => {
                   if (prev === 0) {
@@ -82,7 +82,7 @@ const Gallery = ({ className, images, defaultImageIndex = 0 }: Props) => {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
               aria-label={t('next')}
-              className="focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20"
+              className="focus-visible:ring-primary/20 focus-visible:outline-none focus-visible:ring-4"
               onClick={() =>
                 setSelectedImageIndex((prev) => {
                   if (prev === images.length - 1) {
@@ -115,16 +115,16 @@ const Gallery = ({ className, images, defaultImageIndex = 0 }: Props) => {
               whileTap={{ scale: 0.95 }}
               aria-label={t('enlarge')}
               aria-pressed={isActive}
-              className="inline-block flex-shrink-0 flex-grow-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 md:h-24 md:w-24"
+              className="focus-visible:ring-primary/20 inline-block flex-shrink-0 flex-grow-0 focus-visible:outline-none focus-visible:ring-4 md:h-24 md:w-24"
               onClick={() => {
                 setSelectedImageIndex(index);
               }}
             >
-              <motion.div 
+              <motion.div
                 layout
                 className={cn(
                   'flex w-full cursor-pointer items-center justify-center object-contain transition-all duration-300',
-                  isActive && ''
+                  isActive && '',
                 )}
               >
                 <Image

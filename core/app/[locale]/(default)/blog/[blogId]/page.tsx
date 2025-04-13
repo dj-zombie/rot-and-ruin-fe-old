@@ -47,7 +47,7 @@ export default async function Blog({ params }: Props) {
   }
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="blog-post mx-auto mt-20 max-w-4xl">
       <h1 className="mb-2 text-3xl font-black lg:text-5xl">{blogPost.name}</h1>
 
       <div className="mb-8 flex">
@@ -71,7 +71,7 @@ export default async function Blog({ params }: Props) {
           />
         </div>
       ) : (
-        <div className="mb-6 flex h-40 justify-between bg-primary/10 p-4 sm:h-80 lg:h-96">
+        <div className="bg-primary/10 mb-6 flex h-40 justify-between p-4 sm:h-80 lg:h-96">
           <h3 className="mb-0 flex-none basis-1/2 self-start text-3xl font-bold text-primary">
             {blogPost.name}
           </h3>
@@ -81,8 +81,11 @@ export default async function Blog({ params }: Props) {
         </div>
       )}
 
-      <div className="mb-10 text-base mt-20 blog-post" dangerouslySetInnerHTML={{ __html: blogPost.htmlBody }} />
-      <div className="mb-10 flex flex-wrap text-xs gap-2">
+      <div
+        className="blog-post mb-10 mt-20 text-base"
+        dangerouslySetInnerHTML={{ __html: blogPost.htmlBody }}
+      />
+      <div className="mb-10 flex flex-wrap gap-2 text-xs">
         {blogPost.tags.map((tag) => (
           <Link className="me-3 block cursor-pointer" href={`/blog/tag/${tag}`} key={tag}>
             <Tag content={tag} />

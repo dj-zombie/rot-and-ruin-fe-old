@@ -23,7 +23,7 @@ function LinkContent({ children }: { children: React.ReactNode }) {
       <motion.span
         initial={{ scale: 1 }}
         whileHover={{
-          scale: 1.02,
+          // scale: 1.02,
           color: '#8a0303',
         }}
         whileTap={{
@@ -92,10 +92,10 @@ export const Link = forwardRef<ComponentRef<'a'>, Props>(
       <NavLink
         {...rest}
         className={cn(
-          'relative group inline-flex items-center justify-center overflow-hidden transition-all duration-300',
+          'group relative inline-flex items-center justify-center overflow-hidden transition-all duration-300',
           'hover:text-red-500 hover:shadow-lg hover:shadow-red-500/10',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/50',
-          className
+          className,
         )}
         href={href}
         locale={finalLocale}

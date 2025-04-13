@@ -7,7 +7,7 @@ export const Notifications = () => {
       position="top-right"
       toastOptions={{
         className:
-          '!text-white !rounded !border !border-gray-200 !bg-black/90 !shadow-lg !py-4 !px-6 !text-base [&>svg]:!shrink-0',
+          '!text-white !rounded !border !border-gray-200 !bg-black/95 !shadow-lg !py-4 !px-6 !text-base [&>svg]:!shrink-0',
       }}
     />
   );

@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+
+import { SiFacebook, SiReddit, SiX } from '@icons-pack/react-simple-icons';
 import { QRCodeSVG } from 'qrcode.react';
 
 // Google Analytics Event Tracking
@@ -13,10 +15,10 @@ const trackShareEvent = (platform: string) => {
   }
 };
 
-type ProductShareProps = {
+interface ProductShareProps {
   productUrl: string;
   title: string;
-};
+}
 
 export const ProductShare = ({ productUrl, title }: ProductShareProps) => {
   const [copied, setCopied] = useState(false);
@@ -44,45 +46,45 @@ export const ProductShare = ({ productUrl, title }: ProductShareProps) => {
 
   return (
     <div className="mt-8">
-      <h4 className="text-lg font-semibold mb-4 text-gray-800">Share this product</h4>
+      <h4 className="font-secondary mb-4 text-xl">Share this product</h4>
 
-      <div className="flex flex-wrap gap-3 mb-4">
+      <div className="mb-4 flex flex-wrap gap-3">
         <a
+          className="rounded px-4 py-2 text-white transition hover:bg-blue-700"
           href={shareLinks.facebook}
-          target="_blank"
-          rel="noreferrer"
           onClick={() => handleShareClick('facebook')}
-          className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
+          rel="noreferrer"
+          target="_blank"
         >
-          Facebook
+          <SiFacebook size={24} title="Facebook" />
         </a>
         <a
+          className="rounded px-4 py-2 text-white transition hover:bg-[#0d8ddb]"
           href={shareLinks.twitter}
-          target="_blank"
-          rel="noreferrer"
           onClick={() => handleShareClick('twitter')}
-          className="px-4 py-2 bg-[#1DA1F2] text-white rounded hover:bg-[#0d8ddb] transition"
+          rel="noreferrer"
+          target="_blank"
         >
-          Twitter / X
+          <SiX size={24} title="Twitter / X" />
         </a>
         <a
+          className="rounded px-4 py-2 text-white transition hover:bg-orange-600"
           href={shareLinks.reddit}
-          target="_blank"
-          rel="noreferrer"
           onClick={() => handleShareClick('reddit')}
-          className="px-4 py-2 bg-orange-500 text-white rounded hover:bg-orange-600 transition"
+          rel="noreferrer"
+          target="_blank"
         >
-          Reddit
+          <SiReddit size={24} title="Reddit" />
         </a>
         <button
+          className="rounded px-4 py-2 text-white transition hover:bg-gray-900"
           onClick={copyToClipboard}
-          className="px-4 py-2 bg-gray-800 text-white rounded hover:bg-gray-900 transition"
         >
           {copied ? 'Copied!' : 'Copy Link'}
         </button>
         <button
+          className="rounded px-4 py-2 text-white transition hover:bg-indigo-700"
           onClick={() => setShowQR(!showQR)}
-          className="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 transition"
         >
           {showQR ? 'Hide QR' : 'Share via QR'}
         </button>
@@ -90,19 +92,19 @@ export const ProductShare = ({ productUrl, title }: ProductShareProps) => {
 
       {showQR && (
         <div className="mb-4">
-          <p className="text-sm text-gray-600 mb-2">Scan to share on Instagram/TikTok:</p>
+          <p className="mb-2 text-sm text-indigo-400">Scan to share on Instagram/TikTok:</p>
           <QRCodeSVG value={productUrl} size={160} />
         </div>
       )}
 
-      <div className="text-sm text-gray-600 space-y-2">
+      <div className="space-y-2 text-sm text-indigo-600">
         <p>
-          <strong className="font-medium text-gray-700">Instagram:</strong> Copy the link and paste
-          it in your bio or add it to your story with a screenshot or reel.
+          <strong className="font-medium text-indigo-400">Instagram:</strong> Copy the link and
+          paste it in your your story with a screenshot or reel.
         </p>
         <p>
-          <strong className="font-medium text-gray-700">TikTok:</strong> Add the link to your profile
-          or video description. Enable TikTok Shop to tag products directly.
+          <strong className="font-medium text-indigo-400">TikTok:</strong> Add the link to your
+          video description.
         </p>
       </div>
     </div>

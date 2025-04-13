@@ -39,7 +39,7 @@ export default function SubscribeForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        <button className="glowing-btn ml-41" type="submit">
+        <button className="glowing-btn ml-4" type="submit">
           Subscribe
         </button>
       </form>

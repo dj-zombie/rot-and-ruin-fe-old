@@ -56,7 +56,13 @@ const ProductCard = ({
   name,
   ...props
 }: Props) => (
-  <div className={cn('group relative flex flex-col overflow-visible product-card p-2 md:p-4', className)} {...props}>
+  <div
+    className={cn(
+      'product-card group relative flex flex-col overflow-visible p-2 md:p-4',
+      className,
+    )}
+    {...props}
+  >
     <div className="relative flex justify-center pb-10">
       <div
         className={cn('relative flex-auto', {
@@ -69,7 +75,8 @@ const ProductCard = ({
         {image ? (
           <Image
             alt={image.altText}
-            className="object-contain"
+            // className="object-contain"
+            className="object-cover"
             fill
             priority={imagePriority}
             sizes="(max-width: 768px) 50vw, (max-width: 1536px) 25vw, 500px"
@@ -82,16 +89,16 @@ const ProductCard = ({
     </div>
     <div className={cn('flex flex-1 flex-col gap-1', Boolean(addToCart) && 'justify-end')}>
       {/* {subtitle ? <p className="text-base text-gray-500 text-center">{subtitle}</p> : null} */}
-      <h3 className="font-secondary text-base! lg:text-xl! text-white text-center">
+      <h3 className="font-secondary text-base! lg:text-xl! text-center text-white">
         <Link
-          className="focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-primary/20 focus-visible:ring-0 hover:no-underline"
+          className="focus-visible:outline-primary/20 hover:no-underline focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:ring-0"
           href={href}
         >
           <span aria-hidden="true" className="absolute inset-0 bottom-20" />
           {name}
         </Link>
       </h3>
-      <div className="text-center pt-1 ghost-text text-xl">
+      <div className="ghost-text pt-1 text-center text-xl">
         {Boolean(price) &&
           (typeof price === 'object' ? (
             <p className="flex flex-col gap-1">
