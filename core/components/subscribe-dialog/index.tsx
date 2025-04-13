@@ -49,6 +49,8 @@ export const SubscribeDialog = () => {
 
   return (
     <CustomDialog
+      overlayClassName="z-20"
+      contentClassName="z-30"
       open={isOpen}
       onOpenChange={setIsOpen}
       onClose={handleClose}
