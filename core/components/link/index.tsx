@@ -21,6 +21,7 @@ function LinkContent({ children }: { children: React.ReactNode }) {
   return (
     <AnimatePresence mode="wait">
       <motion.span
+        className="flex h-full w-full"
         initial={{ scale: 1 }}
         whileHover={{
           // scale: 1.02,

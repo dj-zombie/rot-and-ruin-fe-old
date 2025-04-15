@@ -31,7 +31,7 @@ export default function SubscribeForm() {
       <small className="mt-2 text-sm text-indigo-400">
         *Some items may not be eligible for discounts
       </small>
-      <form className="mt-8 flex" onSubmit={handleSubmit}>
+      <form className="mx-4 mt-8 flex" onSubmit={handleSubmit}>
         <input
           className="flex-1"
           type="email"

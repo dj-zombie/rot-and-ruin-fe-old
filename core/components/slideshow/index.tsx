@@ -9,7 +9,7 @@ const slides = [
   {
     cta: { label: 'Outerwear', href: '/outerwear' },
     description:
-      'Designed for those who thrive in the shadows, Rot and Ruin outerwear fuses rugged durability with dark, dystopian aesthetics. Whether you\'re braving the streets or the unknown, our jackets and layers keep you protected while making a statement. Survive. Adapt. Dominate.',
+      "Designed for those who thrive in the shadows, Rot and Ruin outerwear fuses rugged durability with dark, dystopian aesthetics. Whether you're braving the streets or the unknown, our jackets and layers keep you protected while making a statement. Survive. Adapt. Dominate.",
     image: {
       src: SlideshowBG,
       altText: 'An assortment of brandless products against a blank background',
@@ -35,7 +35,7 @@ const slides = [
   },
 
   {
-    cta: { label: 'Shop All', href: '/nocture-supply' },
+    cta: { label: 'Shop All', href: '/nocturne-supply' },
     description:
       'Born from the underground, built for the outcasts. Rot and Ruin fuses dark aesthetics with rugged design, creating apparel that thrives in chaos. From battle-worn outerwear to statement-making tees, every piece is made to defy the ordinary.',
     key: 3,
