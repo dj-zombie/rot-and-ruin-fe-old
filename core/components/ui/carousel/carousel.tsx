@@ -108,47 +108,47 @@ const Carousel = ({ className, title, pageSize = 4, products, ...props }: Props)
       {...props}
     >
       {/* <div className="flex items-center justify-between"> */}
-      <div className="flex items-center justify-between flex-col">
-        <h2 className="text-2xl sm:text-3xl gothic-title sinister-text" id={titleId}>
+      <div className="flex flex-row items-center justify-center">
+        <button
+          aria-label={t('previousProducts')}
+          className={cn(
+            'focus-visible:ring-primary/20 inline-flex h-12 w-12 items-center justify-center focus-visible:outline-none focus-visible:ring-4 disabled:text-gray-400',
+            api?.scrollSnapList().length === 1 && 'hidden',
+          )}
+          disabled={!canScrollPrev}
+          onClick={scrollPrev}
+        >
+          <ArrowLeft />
+          <span className="sr-only">{t('previousProducts')}</span>
+        </button>
+        <h2 className="gothic-title sinister-text text-2xl sm:text-3xl" id={titleId}>
           {title}
         </h2>
-        <span className="no-wrap flex">
-          <button
-            aria-label={t('previousProducts')}
-            className={cn(
-              'inline-flex h-12 w-12 items-center justify-center focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 disabled:text-gray-400',
-              api?.scrollSnapList().length === 1 && 'hidden',
-            )}
-            disabled={!canScrollPrev}
-            onClick={scrollPrev}
-          >
-            <ArrowLeft />
-            <span className="sr-only">{t('previousProducts')}</span>
-          </button>
-
-          <button
-            aria-label={t('nextProducts')}
-            className={cn(
-              'inline-flex h-12 w-12 items-center justify-center focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 disabled:text-gray-400',
-              api?.scrollSnapList().length === 1 && 'hidden',
-            )}
-            disabled={!canScrollNext}
-            onClick={scrollNext}
-          >
-            <ArrowRight />
-            <span className="sr-only">{t('nextProducts')}</span>
-          </button>
-        </span>
+        <button
+          aria-label={t('nextProducts')}
+          className={cn(
+            'focus-visible:ring-primary/20 inline-flex h-12 w-12 items-center justify-center focus-visible:outline-none focus-visible:ring-4 disabled:text-gray-400',
+            api?.scrollSnapList().length === 1 && 'hidden',
+          )}
+          disabled={!canScrollNext}
+          onClick={scrollNext}
+        >
+          <ArrowRight />
+          <span className="sr-only">{t('nextProducts')}</span>
+        </button>
       </div>
 
-      <div className="-mx-2 overflow-hidden px-2" ref={carouselRef}>
-        <div className="-mx-4 mb-16 mt-8 flex lg:mt-10">
+      {/* <div className="-mx-2 overflow-hidden px-2" ref={carouselRef}> */}
+      <div className="overflow-hidden" ref={carouselRef}>
+        <div className="mb-16">
+          {/* <div className="-mx-4 mb-16 mt-8 flex lg:mt-10"> */}
           {groupedProducts.map((group, index) => (
             <div
               aria-label={`${index + 1} of ${groupedProducts.length}`}
               aria-roledescription="slide"
               className={cn(
-                'grid min-w-0 shrink-0 grow-0 basis-full grid-cols-2 gap-2 px-4 md:grid-cols-4 lg:gap-4',
+                // 'grid min-w-0 shrink-0 grow-0 basis-full grid-cols-2 gap-2 px-4 md:grid-cols-4 lg:gap-4',
+                'grid min-w-0 shrink-0 grow-0 basis-full grid-cols-1 gap-0 md:grid-cols-2 md:grid-cols-4',
                 !slidesInView.includes(index) && 'invisible',
               )}
               id={`${id}-slide-${index + 1}`}
@@ -175,7 +175,7 @@ const Carousel = ({ className, title, pageSize = 4, products, ...props }: Props)
             aria-label={t('goto', { n: index + 1 })}
             aria-selected={selectedSnapIndex === index}
             className={cn(
-              "h-7 w-7 p-0.5 after:block after:h-0.5 after:w-full after:bg-secondary after:content-[''] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20",
+              "focus-visible:ring-primary/20 h-7 w-7 p-0.5 after:block after:h-0.5 after:w-full after:bg-secondary after:content-[''] focus-visible:outline-none focus-visible:ring-4",
               selectedSnapIndex === index && 'after:bg-[#8a0303]',
             )}
             key={index}

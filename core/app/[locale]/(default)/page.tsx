@@ -75,7 +75,7 @@ export default async function Home({ params }: Props) {
         <Slideshow />
       </div> */}
 
-      <div className="mx-2 my-10 md:mx-8">
+      <div className="my-10">
         <ProductCardCarousel
           products={featuredProducts}
           showCart={true}

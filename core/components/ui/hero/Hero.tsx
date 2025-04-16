@@ -216,7 +216,7 @@ const Hero = () => {
           ROT AND RUIN
         </h1> */}
         <motion.p
-          className="ghost-text mb-4 max-w-md text-xl text-gray-300 md:mb-8 md:text-2xl"
+          className="ghost-text mb-4 max-w-md text-xl text-gray-300 md:-mt-20 md:mb-8 md:text-2xl"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.6 }}
@@ -239,7 +239,7 @@ const Hero = () => {
       </motion.div>
 
       {/* Animated arrow indicator */}
-      <div className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2 transform">
+      <div className="absolute bottom-0 left-1/2 z-10 h-[38px] w-[38px] -translate-x-1/2 transform">
         <motion.div
           className="animate-bounce"
           initial={{ opacity: 0 }}
@@ -247,12 +247,12 @@ const Hero = () => {
           transition={{ delay: 1.4, duration: 1 }}
         >
           <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
+            width="148"
+            height="148"
+            viewBox="0 0 64 64"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="text-[#8a0303] opacity-70"
+            className="text-[#ef4444] opacity-100"
           >
             <path
               d="M7 13L12 18L17 13"
