@@ -147,8 +147,8 @@ const Carousel = ({ className, title, pageSize = 12, products, ...props }: Props
               aria-label={`${index + 1} of ${groupedProducts.length}`}
               aria-roledescription="slide"
               className={cn(
-                'grid min-w-0 shrink-0 grow-0 basis-full grid-cols-2 gap-2 px-4 md:grid-cols-4 lg:gap-4',
-                // 'grid min-w-0 shrink-0 grow-0 basis-full grid-cols-1 gap-0 md:grid-cols-2 md:grid-cols-4',
+                // 'grid min-w-0 shrink-0 grow-0 basis-full grid-cols-2 gap-2 px-4 md:grid-cols-4 lg:gap-4',
+                'grid min-w-0 shrink-0 grow-0 basis-full grid-cols-1 gap-0 md:grid-cols-2 md:grid-cols-4',
                 !slidesInView.includes(index) && 'invisible',
               )}
               id={`${id}-slide-${index + 1}`}
