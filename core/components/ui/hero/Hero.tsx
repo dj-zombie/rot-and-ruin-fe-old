@@ -293,9 +293,12 @@ const OPACITY_FACTOR = 0.0008;
 
 // Array of background images to randomly select from
 const BACKGROUND_IMAGES = [
-  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpg?t=1743411014',
-  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/red-satanic.jpg?t=1744871460',
-  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/red-satanic-2.jpg?t=1744871461',
+  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpg',
+  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/red-satanic.jpg',
+  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/red-satanic-2.jpg',
+  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/zombie6069-a-massive-biomechanical-throne-sits-at-the-center-2-7e74-4861-94d4-e194c538e844-0.png?t=1744880357',
+  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/zombie6069-a-massive-biomechanical-throne-sits-at-the-center-2-77e74-4861-94d4-e194c538e844-0.png?t=1744880360',
+  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/zombie6069-a-massive-biomechanical-throne-sits-at-the-center-443bf4b4-7e74-4861-94d4-e194c538e844-0.png?t=1744880364',
 ];
 
 // Array of mobile background images (optional, use if you have different mobile versions)
@@ -303,6 +306,9 @@ const MOBILE_BACKGROUND_IMAGES = [
   'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpeg?t=1743411101',
   'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/red-satanic.jpg?t=1744871460',
   'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/red-satanic-2.jpg?t=1744871461',
+  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/zombie6069-a-massive-biomechanical-throne-sits-at-the-center-2-7e74-4861-94d4-e194c538e844-0.png?t=1744880357',
+  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/zombie6069-a-massive-biomechanical-throne-sits-at-the-center-2-77e74-4861-94d4-e194c538e844-0.png?t=1744880360',
+  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/zombie6069-a-massive-biomechanical-throne-sits-at-the-center-443bf4b4-7e74-4861-94d4-e194c538e844-0.png?t=1744880364',
 ];
 
 const Hero = () => {

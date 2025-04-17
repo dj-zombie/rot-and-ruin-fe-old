@@ -72,7 +72,7 @@ export default async function Home({ params }: Props) {
       </Suspense>
       <div>
         <BackgroundImage
-          src="https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpg?t=1743411014"
+          src="https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpg"
           overlay="gradient"
           priority={true}
           className="vignette-dramatic h-[80vh]"
@@ -111,7 +111,7 @@ export default async function Home({ params }: Props) {
         />
 
         <BackgroundImage
-          src="https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/red-satanic.jpg?t=1744871460"
+          src="https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/red-satanic.jpg"
           overlay="gradient"
           priority={true}
           parallax={true}
@@ -147,7 +147,7 @@ export default async function Home({ params }: Props) {
       </div>
 
       <BackgroundImage
-        src="https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpg?t=1743411014"
+        src="https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpg"
         overlay="gradient"
         priority={true}
         className="h-[40vh]"
