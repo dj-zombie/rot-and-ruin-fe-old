@@ -1,5 +1,6 @@
 import { removeEdgesAndNodes } from '@bigcommerce/catalyst-client';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Skull } from 'lucide-react';
 
 import { getSessionCustomerAccessToken } from '~/auth';
 import { client } from '~/client';
@@ -69,13 +70,7 @@ export default async function Home({ params }: Props) {
         <Hero />
       </Suspense>
 
-      {/* <SubscribeDialog /> */}
-
-      {/* <div className="mx-auto max-w-lg lg:max-w-7xl container bg-black p-2">
-        <Slideshow />
-      </div> */}
-
-      <div className="my-10">
+      <div className="mt-4">
         <ProductCardCarousel
           products={featuredProducts}
           showCart={true}
@@ -90,7 +85,19 @@ export default async function Home({ params }: Props) {
         />
       </div>
 
-      <div className="container mx-auto mt-2 max-w-lg text-center md:mt-4 lg:max-w-7xl">
+      <div className="container mx-auto mb-8 mt-2 max-w-lg text-center md:mt-4 lg:max-w-6xl">
+        <Link href="/shop-all">
+          <button className="font-secondary glowing-btn animate-pulse-glow relative flex w-full items-center justify-center rounded-sm border-2 border-[#8a0303] bg-[#8a0303] px-[20px] py-2.5 text-4xl uppercase tracking-wider text-white focus-visible:outline-none disabled:border-gray-400">
+            <Skull className="mr-4 text-white" />
+            Shop All Products
+            <Skull className="ml-4 text-white" />
+          </button>
+        </Link>
+      </div>
+
+      <hr />
+
+      <div className="container mx-auto mt-2 max-w-lg text-center md:mt-4 lg:max-w-6xl">
         <SubscribeForm />
       </div>
 

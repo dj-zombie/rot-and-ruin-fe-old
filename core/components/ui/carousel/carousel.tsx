@@ -9,12 +9,12 @@ type CarouselApi = UseEmblaCarouselType[1];
 
 interface Props {
   className?: string;
-  pageSize?: 2 | 3 | 4;
+  pageSize?: 2 | 3 | 4 | 12 | 16;
   products: ReactNode[];
   title: string;
 }
 
-const Carousel = ({ className, title, pageSize = 4, products, ...props }: Props) => {
+const Carousel = ({ className, title, pageSize = 12, products, ...props }: Props) => {
   const id = useId();
   const titleId = useId();
   const itemsPerGroup = pageSize;
@@ -140,15 +140,15 @@ const Carousel = ({ className, title, pageSize = 4, products, ...props }: Props)
 
       {/* <div className="-mx-2 overflow-hidden px-2" ref={carouselRef}> */}
       <div className="overflow-hidden" ref={carouselRef}>
-        <div className="mb-16">
+        <div className="">
           {/* <div className="-mx-4 mb-16 mt-8 flex lg:mt-10"> */}
           {groupedProducts.map((group, index) => (
             <div
               aria-label={`${index + 1} of ${groupedProducts.length}`}
               aria-roledescription="slide"
               className={cn(
-                // 'grid min-w-0 shrink-0 grow-0 basis-full grid-cols-2 gap-2 px-4 md:grid-cols-4 lg:gap-4',
-                'grid min-w-0 shrink-0 grow-0 basis-full grid-cols-1 gap-0 md:grid-cols-2 md:grid-cols-4',
+                'grid min-w-0 shrink-0 grow-0 basis-full grid-cols-2 gap-2 px-4 md:grid-cols-4 lg:gap-4',
+                // 'grid min-w-0 shrink-0 grow-0 basis-full grid-cols-1 gap-0 md:grid-cols-2 md:grid-cols-4',
                 !slidesInView.includes(index) && 'invisible',
               )}
               id={`${id}-slide-${index + 1}`}

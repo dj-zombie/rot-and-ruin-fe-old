@@ -35,7 +35,7 @@ const slides = [
   },
 
   {
-    cta: { label: 'Shop All', href: '/nocturne-supply' },
+    cta: { label: 'Shop All', href: '/shop-all' },
     description:
       'Born from the underground, built for the outcasts. Rot and Ruin fuses dark aesthetics with rugged design, creating apparel that thrives in chaos. From battle-worn outerwear to statement-making tees, every piece is made to defy the ordinary.',
     key: 3,

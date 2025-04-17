@@ -7,6 +7,7 @@ import { cn } from '~/lib/utils';
 import Logo from './logo.png';
 
 import { Locale } from './locale';
+import { Link } from '@radix-ui/react-navigation-menu';
 
 interface Image {
   altText: string;
@@ -75,11 +76,11 @@ const Footer = ({
   return (
     // <footer className={cn('2xl:container 2xl:mx-auto', className)} {...props}>
     <footer className={cn('', className)} {...props}>
-      <section className="flex flex-col gap-8 border-t border-gray-200 px-4 py-10 sm:px-10 md:flex-row lg:gap-4 lg:px-12 2xl:px-0 bg-black/60">
+      <section className="flex flex-col gap-8 border-t border-gray-200 bg-black/60 px-4 py-10 sm:px-10 md:flex-row lg:gap-4 lg:px-12 2xl:px-0">
         <nav className="grid flex-auto auto-cols-fr gap-8 sm:grid-flow-col">
           {sections.map((section) => (
             <div key={section.title}>
-              <h3 className="mb-4 text-3xl gothic-title">{section.title}</h3>
+              <h3 className="gothic-title mb-4 text-3xl">{section.title}</h3>
               <ul className="space-y-2">
                 {section.links.map((link) => (
                   <li key={link.href}>
@@ -90,15 +91,17 @@ const Footer = ({
             </div>
           ))}
         </nav>
-        <div className="flex flex-col gap-4 md:order-first md:grow pl-0 md:pl-8">
-          <Image
-            alt="Rot and Ruin Logo"
-            className="object-contain"
-            height={200}
-            priority
-            src={Logo}
-            width={200}
-          />
+        <div className="flex flex-col gap-4 pl-0 md:order-first md:grow md:pl-8">
+          <CustomLink href="/" className="hover:shadow-none">
+            <Image
+              alt="Rot and Ruin Logo - navigate home"
+              className="cursor-pointer object-contain"
+              height={200}
+              priority
+              src={Logo}
+              width={200}
+            />
+          </CustomLink>
           {/* {Boolean(logo) && (
             <h3 className="gothic-title font-normal">
               {typeof logo === 'object' ? (

@@ -230,7 +230,7 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.9 }}
         >
           <Link
-            href="/nocturne-supply"
+            href="/shop-all"
             className="glowing-btn animate-pulse-glow rounded-sm border border-[#8a0303] bg-black/50 px-8 py-3 text-lg uppercase tracking-wider text-white"
           >
             Descend Into Darkness
