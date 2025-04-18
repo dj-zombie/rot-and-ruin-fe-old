@@ -24,9 +24,9 @@ const BACKGROUND_IMAGES = [
   'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpg',
   'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/red-satanic.jpg',
   'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/red-satanic-2.jpg',
-  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/zombie6069-a-massive-biomechanical-throne-sits-at-the-center-2-7e74-4861-94d4-e194c538e844-0.png?t=1744880357',
-  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/zombie6069-a-massive-biomechanical-throne-sits-at-the-center-2-77e74-4861-94d4-e194c538e844-0.png?t=1744880360',
-  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/zombie6069-a-massive-biomechanical-throne-sits-at-the-center-443bf4b4-7e74-4861-94d4-e194c538e844-0.png?t=1744880364',
+  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/zombie6069-a-massive-biomechanical-throne-sits-at-the-center-2-7e74-4861-94d4-e194c538e844-0.png',
+  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/zombie6069-a-massive-biomechanical-throne-sits-at-the-center-2-77e74-4861-94d4-e194c538e844-0.png',
+  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/zombie6069-a-massive-biomechanical-throne-sits-at-the-center-443bf4b4-7e74-4861-94d4-e194c538e844-0.png',
 ];
 
 // Array of mobile background images
@@ -34,9 +34,9 @@ const MOBILE_BACKGROUND_IMAGES = [
   'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpeg?t=1743411101',
   'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/red-satanic.jpg?t=1744871460',
   'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/red-satanic-2.jpg?t=1744871461',
-  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/zombie6069-a-massive-biomechanical-throne-sits-at-the-center-2-7e74-4861-94d4-e194c538e844-0.png?t=1744880357',
-  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/zombie6069-a-massive-biomechanical-throne-sits-at-the-center-2-77e74-4861-94d4-e194c538e844-0.png?t=1744880360',
-  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/zombie6069-a-massive-biomechanical-throne-sits-at-the-center-443bf4b4-7e74-4861-94d4-e194c538e844-0.png?t=1744880364',
+  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/zombie6069-a-massive-biomechanical-throne-sits-at-the-center-2-7e74-4861-94d4-e194c538e844-0.png?',
+  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/zombie6069-a-massive-biomechanical-throne-sits-at-the-center-2-77e74-4861-94d4-e194c538e844-0.png',
+  'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/zombie6069-a-massive-biomechanical-throne-sits-at-the-center-443bf4b4-7e74-4861-94d4-e194c538e844-0.png',
 ];
 
 // Array of background videos using imported video files
@@ -56,6 +56,11 @@ const BACKGROUND_VIDEOS = [
     poster:
       'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/red-satanic-2.jpg',
   },
+  // {
+  //   src: video4,
+  //   poster:
+  //     'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/red-satanic-2.jpg',
+  // },
 ];
 
 // Probability of selecting a video (0-1)
@@ -191,7 +196,13 @@ const Hero = () => {
             playsInline
             poster={backgroundMedia.poster}
           >
-            <source src={backgroundMedia.source} type="video/mp4" />
+            {/* Determine the video type dynamically */}
+            {backgroundMedia.source.endsWith('.mp4') ? (
+              <source src={backgroundMedia.source} type="video/mp4" />
+            ) : backgroundMedia.source.endsWith('.webm') ? (
+              <source src={backgroundMedia.source} type="video/webm" />
+            ) : null}
+            {/* Fallback text */}
             Your browser does not support the video tag.
           </video>
         ) : null}
