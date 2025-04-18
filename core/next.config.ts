@@ -55,6 +55,18 @@ export default async (): Promise<NextConfig> => {
         },
       ];
     },
+    // Add webpack configuration for MP4 files
+    webpack(config) {
+      // Configure asset modules for video files
+      config.module.rules.push({
+        test: /\.(mp4|webm|ogg)$/i,
+        type: 'asset/resource',
+        generator: {
+          filename: 'static/media/[name].[hash][ext]',
+        },
+      });
+      return config;
+    },
   };
 
   // Apply withNextIntl to the config
