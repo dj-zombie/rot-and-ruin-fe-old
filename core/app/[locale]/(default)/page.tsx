@@ -80,19 +80,23 @@ export default async function Home({ params }: Props) {
           parallaxDirection="up"
           parallaxFactor={0.25}
         >
-          <div className="flex h-full flex-col items-center justify-center p-8 text-center text-white">
+          <div className="flex h-full h-screen flex-col items-center justify-center p-8 text-center text-white">
             <h1 className="text-gothic font-secondary sinister-text animate-flicker mb-4 text-8xl">
               Batty von Bat
             </h1>
             <h1 className="text-gothic font-secondary mb-4 text-5xl">Collection</h1>
             <p className="mb-8 max-w-md text-xl">
-              Step into the cryptic mind of Batty von Bat, the twisted visionary behind our most
+              Enter the fadded glamour of Batty von Bat's world, where old Hollywood haunts meet
+              gothic romance. The mind behind our Rot and Ruin collection, she weaves undead
+              elegance with retro horror-lace, and satin. Each piece is a love letter from the
+              grave, stitched with nostalgia and the macabre.
+              {/* Step into the cryptic mind of Batty von Bat, the twisted visionary behind our most
               unhinged designs in the Rot and Ruin collection. With a flair for the macabre and a
               taste for the theatrical, Batty channels undead glam, retro horror, and apocalyptic
               punk into every piece she touches. Her art drips with blood-soaked nostalgia and
               neon-lit chaos—where razor fangs meet rave strobes, and fashion crawls straight from
               the grave. From haunted romance to gorecore grit, Batty von Bat brings the pulse of
-              our undead universe to life.
+              our undead universe to life. */}
             </p>
             <Link href="/batty">
               <button className="glowing-btn animate-pulse-glow rounded-sm border border-[#8a0303] bg-black/50 px-8 py-3 text-lg uppercase tracking-wider text-white">
@@ -118,7 +122,7 @@ export default async function Home({ params }: Props) {
           parallaxFactor={0.5}
           className="vignette-dramatic h-[100vh]"
         >
-          <div className="flex h-full flex-col items-center justify-center p-8 text-center text-white">
+          <div className="flex h-full h-screen flex-col items-center justify-center p-8 text-center text-white">
             <h1 className="text-gothic font-secondary sinister-text animate-flicker mb-4 bg-black p-8 text-6xl">
               ZOMBIE
             </h1>
@@ -154,7 +158,7 @@ export default async function Home({ params }: Props) {
         parallax={true}
         parallaxFactor={0.25}
       >
-        <div className="flex h-full flex-col items-center justify-center p-8 text-center text-white">
+        <div className="flex h-full h-screen flex-col items-center justify-center p-8 text-center text-white">
           <h1 className="text-gothic font-secondary mb-4 mt-8 text-6xl">Limited Rot</h1>
           <p className="mb-8 max-w-md text-xl">
             One of a kind. Never restocked. Always handmade. Each piece in the Limited Rot
