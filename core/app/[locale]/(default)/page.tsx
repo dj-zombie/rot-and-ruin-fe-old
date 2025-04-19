@@ -138,12 +138,12 @@ export default async function Home({ params }: Props) {
           </div>
         </BackgroundImage>
 
-        <ProductCardCarousel
+        {/* <ProductCardCarousel
           products={newestProducts}
           showCart={false}
           showCompare={false}
           title={t('Carousel.newestProducts')}
-        />
+        /> */}
       </div>
 
       <BackgroundImage
