@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import pentagram from './Baphosimb.svg';
 import video1 from './hell-bg.mp4';
 import video2 from './hell-bg-2.webm';
-import video3 from './priest-bg.webm';
+// import video3 from './priest-bg.webm';
 
 // Import additional video files here
 // import video2 from './ritual.mp4';
@@ -42,7 +42,7 @@ const MOBILE_BACKGROUND_IMAGES = [
 // Array of background videos using imported video files
 const BACKGROUND_VIDEOS = [
   {
-    src: video2,
+    src: video1,
     poster:
       'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpg',
   },
@@ -51,11 +51,11 @@ const BACKGROUND_VIDEOS = [
     poster:
       'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/red-satanic.jpg',
   },
-  {
-    src: video3,
-    poster:
-      'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/red-satanic-2.jpg',
-  },
+  // {
+  //   src: video3,
+  //   poster:
+  //     'https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/red-satanic-2.jpg',
+  // },
   // {
   //   src: video4,
   //   poster:
@@ -214,7 +214,7 @@ const Hero = () => {
         className="relative z-10 flex h-full flex-col items-center justify-center px-4 text-center"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1.2, delay: 0.3 }}
+        transition={{ duration: 1.2, delay: 1.0 }}
         variants={flickerAnimationVariants}
       >
         <Image

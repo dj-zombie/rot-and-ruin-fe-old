@@ -155,13 +155,16 @@ export default async function Home({ params }: Props) {
         parallaxFactor={0.25}
       >
         <div className="flex h-full flex-col items-center justify-center p-8 text-center text-white">
-          <h1 className="text-gothic font-secondary mb-4 mt-8 text-6xl">Rot & Ruin</h1>
+          <h1 className="text-gothic font-secondary mb-4 mt-8 text-6xl">Limited Rot</h1>
           <p className="mb-8 max-w-md text-xl">
-            This area used later for hidden easter eggs and surprises. 😈😈😈
+            One of a kind. Never restocked. Always handmade. Each piece in the Limited Rot
+            collection is crafted by hand, destroyed with intention, and made to exist only once.
+            These are one-of-one garments — no duplicates, no reruns. Once it's gone, it stays gone.
+            Perfectly imperfect. Beautifully broken. Wear it like the last thing you’ll ever wear.
           </p>
-          <Link href="/shop-all">
+          <Link href="/limited-rot">
             <button className="rounded-md bg-white px-6 py-3 font-medium text-black">
-              Start Browsing
+              Get Yours — Just One
             </button>
           </Link>
         </div>
