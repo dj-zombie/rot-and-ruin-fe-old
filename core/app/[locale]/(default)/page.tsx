@@ -75,7 +75,7 @@ export default async function Home({ params }: Props) {
           src="https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpg"
           overlay="gradient"
           priority={true}
-          className="vignette-dramatic h-[80vh]"
+          className="vignette-dramatic h-[100vh]"
           parallax={true}
           parallaxDirection="up"
           parallaxFactor={0.25}
@@ -116,7 +116,7 @@ export default async function Home({ params }: Props) {
           priority={true}
           parallax={true}
           parallaxFactor={0.5}
-          className="vignette-dramatic h-[60vh]"
+          className="vignette-dramatic h-[100vh]"
         >
           <div className="flex h-full flex-col items-center justify-center p-8 text-center text-white">
             <h1 className="text-gothic font-secondary sinister-text animate-flicker mb-4 bg-black p-8 text-6xl">
@@ -150,7 +150,7 @@ export default async function Home({ params }: Props) {
         src="https://cdn11.bigcommerce.com/s-mutvlwc6k7/images/stencil/original/image-manager/hero-background.jpg"
         overlay="gradient"
         priority={true}
-        className="h-[40vh]"
+        className="h-[100vh]"
         parallax={true}
         parallaxFactor={0.25}
       >
